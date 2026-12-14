@@ -810,44 +810,53 @@
 <p>The Python dependencies (<code>pikepdf</code>, <code>pypdf</code>, <code>ebooklib</code>, <code>pydantic</code>, <code>fire</code>, <code>rich</code>, <code>loguru</code> and others) install automatically with the package.</p>
 <h2 id="install-the-python-package">Install the Python package<a aria-label="Permanent link" class="headerlink" href="#install-the-python-package" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install VPW from PyPI:</p>
+<li>Install VPW from PyPI:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vexy-pdf-werk
 </code></pre></div>
 <p>Or, with pip:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>vexy-pdf-werk
 </code></pre></div>
-</li>
-<li>
-<p>Check that the <code>vpw</code> command works:</p>
+<ol>
+<li>Check that the <code>vpw</code> command works:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vpw<span class="w"> </span>version
 </code></pre></div>
 <p>The command prints <code>Vexy PDF Werk version</code> followed by the installed version.</p>
-</li>
-</ol>
 <h2 id="install-the-external-tools">Install the external tools<a aria-label="Permanent link" class="headerlink" href="#install-the-external-tools" title="Permanent link">&para;</a></h2>
 <p><code>ocrmypdf</code> is a Python application. You can install it with your system package manager or as a uv tool:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>ocrmypdf
 </code></pre></div>
 <p>Install the other tools with your system package manager.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label><label for="__tabbed_1_2">Ubuntu and Debian</label><label for="__tabbed_1_3">Windows</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">macOS</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>brew<span class="w"> </span>install<span class="w"> </span>ocrmypdf<span class="w"> </span>qpdf<span class="w"> </span>tesseract<span class="w"> </span>tesseract-lang<span class="w"> </span>ghostscript
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>```bash
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>brew install ocrmypdf qpdf tesseract tesseract-lang ghostscript
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Ubuntu and Debian</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>update
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>ocrmypdf<span class="w"> </span>qpdf<span class="w"> </span>tesseract-ocr<span class="w"> </span>tesseract-ocr-eng<span class="w"> </span>ghostscript
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>```bash
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>sudo apt-get update
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>sudo apt-get install ocrmypdf qpdf tesseract-ocr tesseract-ocr-eng ghostscript
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>choco<span class="w"> </span>install<span class="w"> </span>qpdf<span class="w"> </span>tesseract<span class="w"> </span>ghostscript
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ocrmypdf
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>```bash
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>choco install qpdf tesseract ghostscript
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>python -m pip install ocrmypdf
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <p>Check that VPW will find them:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>ocrmypdf<span class="w"> </span>--version
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>qpdf<span class="w"> </span>--version
@@ -855,8 +864,8 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Tool paths</p>
-<p>VPW looks up <code>ocrmypdf</code> and <code>qpdf</code> on <code>PATH</code> only. The <code>tesseract_path</code> setting and the <code>TESSERACT_PATH</code> environment variable are stored, but <code>ocrmypdf</code> still finds Tesseract on its own. See <a href="../configuration/">Configuration</a>.</p>
 </div>
+<p>VPW looks up <code>ocrmypdf</code> and <code>qpdf</code> on <code>PATH</code> only. The <code>tesseract_path</code> setting and the <code>TESSERACT_PATH</code> environment variable are stored, but <code>ocrmypdf</code> still finds Tesseract on its own. See <a href="../configuration/">Configuration</a>.</p>
 <h2 id="optional-markdown-converters">Optional Markdown converters<a aria-label="Permanent link" class="headerlink" href="#optional-markdown-converters" title="Permanent link">&para;</a></h2>
 <p>Without extra packages, VPW extracts text with PyPDF (the <code>basic</code> backend). Three other backends become available when you install their packages into the same environment as VPW:</p>
 <table>
@@ -893,28 +902,26 @@
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">No extras for converters</p>
-<p>The package defines no <code>[all]</code> or <code>[epub]</code> extra that installs these converters. Install each one by name. <code>ebooklib</code>, which the ePub step needs, is already a core dependency.</p>
 </div>
+<p>The package defines no <code>[all]</code> or <code>[epub]</code> extra that installs these converters. Install each one by name. <code>ebooklib</code>, which the ePub step needs, is already a core dependency.</p>
 <p>With <code>markdown_backend = "auto"</code> (the default), VPW uses the first backend it can import, in this order: <code>marker</code>, <code>docling</code>, <code>markitdown</code>, <code>basic</code>. See <a href="../configuration/#conversion-section">Configuration</a>.</p>
 <h2 id="install-from-source">Install from source<a aria-label="Permanent link" class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-pdf-werk
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-pdf-werk
 </code></pre></div>
-</li>
-<li>
-<p>Create the environment and install the package with its test tools:</p>
+<ol>
+<li>Create the environment and install the package with its test tools:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--extra<span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
-</li>
-<li>
-<p>Run the command from the environment:</p>
+<ol>
+<li>Run the command from the environment:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vpw<span class="w"> </span>version
 </code></pre></div>
-</li>
-</ol>
 <p>The version number comes from the latest Git tag. <code>hatch-vcs</code> writes it to <code>src/vexy_pdf_werk/_version.py</code> when the package is built or installed. If that file is missing, <code>vexy_pdf_werk.__version__</code> falls back to <code>0.0.0+dev</code>.</p>
 
 

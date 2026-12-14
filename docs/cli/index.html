@@ -951,8 +951,8 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">The shell exit status does not follow the result</p>
-<p>In the current version, the process exits with status <code>0</code> even when the printed result is <code>1</code>. The exit status is non-zero only when an unexpected error reaches the top level (status <code>1</code>, for example an invalid <code>config.toml</code>) or when Fire rejects the command line (status <code>2</code>). In scripts, check the last output line or the files in the output folder instead of <code>$?</code>.</p>
 </div>
+<p>In the current version, the process exits with status <code>0</code> even when the printed result is <code>1</code>. The exit status is non-zero only when an unexpected error reaches the top level (status <code>1</code>, for example an invalid <code>config.toml</code>) or when Fire rejects the command line (status <code>2</code>). In scripts, check the last output line or the files in the output folder instead of <code>$?</code>.</p>
 <p>A step that fails prints <code>✗</code> and a reason, and the remaining steps still run. For example, if the <code>pdfa</code> step fails, VPW prints <code>Continuing with original PDF for other formats...</code> and goes on to Markdown.</p>
 <h3 id="examples">Examples<a aria-label="Permanent link" class="headerlink" href="#examples" title="Permanent link">&para;</a></h3>
 <p>Convert to Markdown only, into a chosen folder:</p>

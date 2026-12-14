@@ -806,8 +806,8 @@
 </ul>
 <h2 id="convert-a-pdf">Convert a PDF<a aria-label="Permanent link" class="headerlink" href="#convert-a-pdf" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Run <code>vpw process</code> on the file:</p>
+<li>Run <code>vpw process</code> on the file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>vpw<span class="w"> </span>process<span class="w"> </span>multicolumn.pdf
 </code></pre></div>
 <p>VPW prints the input path, the output directory and the requested formats, then shows one progress line per step. The run ends with a summary:</p>
@@ -817,9 +817,9 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>0
 </code></pre></div>
 <p>The final <code>0</code> is the command's result: at least one format was produced. See <a href="../cli/#result-and-exit-status">Command line</a>.</p>
-</li>
-<li>
-<p>List the output directory:</p>
+<ol>
+<li>List the output directory:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>ls<span class="w"> </span>output/multicolumn
 </code></pre></div>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>0--two-column-document-with-lorem-ipsum.md
@@ -829,8 +829,6 @@
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>multicolumn.epub
 <a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>multicolumn_enhanced.pdf
 </code></pre></div>
-</li>
-</ol>
 <p>When you give no <code>--output_dir</code>, VPW writes to <code>./output/&lt;stem&gt;/</code>, where <code>&lt;stem&gt;</code> is the PDF file name without <code>.pdf</code>. It creates the directory if needed.</p>
 <h2 id="read-the-results">Read the results<a aria-label="Permanent link" class="headerlink" href="#read-the-results" title="Permanent link">&para;</a></h2>
 <p>Each Markdown file holds one page. The number before <code>--</code> is the page index, starting at <code>0</code>. The text after <code>--</code> is a slug made from the first line on the page that is longer than 10 characters. The file starts with YAML front matter:</p>

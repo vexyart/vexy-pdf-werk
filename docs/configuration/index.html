@@ -918,21 +918,21 @@
 <p>If the file you name does not exist, VPW uses the defaults without a warning.</p>
 <h2 id="create-the-file">Create the file<a aria-label="Permanent link" class="headerlink" href="#create-the-file" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Write a file with every default value:</p>
+<li>Write a file with every default value:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>vpw<span class="w"> </span>config<span class="w"> </span>--init
 </code></pre></div>
 <p>VPW prints <code>Created default configuration at:</code> and the path. If a file is already there, VPW leaves it unchanged.</p>
-</li>
+<ol>
 <li>
 <p>Open the file in a text editor and change the values you need.</p>
 </li>
 <li>
 <p>Check the result:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vpw<span class="w"> </span>config<span class="w"> </span>--show
-</code></pre></div>
 </li>
 </ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vpw<span class="w"> </span>config<span class="w"> </span>--show
+</code></pre></div>
 <h2 id="default-file">Default file<a aria-label="Permanent link" class="headerlink" href="#default-file" title="Permanent link">&para;</a></h2>
 <p><code>vpw config --init</code> writes this:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">[processing]</span>
@@ -1103,8 +1103,8 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">API key variables replace the <code>[ai]</code> section</p>
-<p>When any of <code>ANTHROPIC_API_KEY</code>, <code>GOOGLE_AI_API_KEY</code> or <code>DATALAB_API_KEY</code> is set, VPW builds a new <code>[ai]</code> section from the variables and drops the one in your file. Your <code>[ai]</code> values then fall back to defaults. This matters only if you use the experimental AI settings.</p>
 </div>
+<p>When any of <code>ANTHROPIC_API_KEY</code>, <code>GOOGLE_AI_API_KEY</code> or <code>DATALAB_API_KEY</code> is set, VPW builds a new <code>[ai]</code> section from the variables and drops the one in your file. Your <code>[ai]</code> values then fall back to defaults. This matters only if you use the experimental AI settings.</p>
 
 
 
