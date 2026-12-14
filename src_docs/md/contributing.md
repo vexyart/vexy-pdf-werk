@@ -8,33 +8,33 @@ Prerequisites: Git, [uv](https://docs.astral.sh/uv/), and `ocrmypdf` and `qpdf` 
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-pdf-werk
-    cd vexy-pdf-werk
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-pdf-werk
+   cd vexy-pdf-werk
+   ```
 
-2. Install the package in editable mode with the test and development extras:
+1. Install the package in editable mode with the test and development extras:
 
-    ```bash
-    uv sync --extra test --extra dev
-    ```
+   ```bash
+   uv sync --extra test --extra dev
+   ```
 
-3. Check the command:
+1. Check the command:
 
-    ```bash
-    uv run vpw version
-    ```
+   ```bash
+   uv run vpw version
+   ```
 
 ## Repository layout
 
-| Path | Contents |
-|---|---|
-| `src/vexy_pdf_werk/` | Package source. See [Architecture](architecture.md). |
-| `tests/` | `pytest` tests, one file per module (`test_cli.py`, `test_markdown_converter.py`, ...). |
-| `examples/` | Sample PDFs in `examples/data/`, plus Python and shell example scripts. |
-| `src_docs/` | Documentation source (`src_docs/md/`), `mkdocs.yml` and `build.sh`. |
-| `docs/` | Built documentation site, served by GitHub Pages. Do not edit by hand. |
-| `build.sh`, `publish.sh` | Build and release scripts. |
+| Path                     | Contents                                                                                |
+| ------------------------ | --------------------------------------------------------------------------------------- |
+| `src/vexy_pdf_werk/`     | Package source. See [Architecture](architecture.md).                                    |
+| `tests/`                 | `pytest` tests, one file per module (`test_cli.py`, `test_markdown_converter.py`, ...). |
+| `examples/`              | Sample PDFs in `examples/data/`, plus Python and shell example scripts.                 |
+| `src_docs/`              | Documentation source (`src_docs/md/`), `mkdocs.yml` and `build.sh`.                     |
+| `docs/`                  | Built documentation site, served by GitHub Pages. Do not edit by hand.                  |
+| `build.sh`, `publish.sh` | Build and release scripts.                                                              |
 
 ## Run the tests
 
@@ -68,21 +68,22 @@ The `push.yml` workflow runs `ruff check` and `ruff format --check`, then the te
 The documentation build uses ProperDocs with fly-january 0.4.0 or later (remote theme assets) and native navigation (`chrome: none`). The build script installs its dependencies with `uvx` on Python 3.13.
 
 1. Edit or add pages in `src_docs/md/`. Add new pages to the `nav` list in `src_docs/md/.nav.yml`.
-2. Preview the site:
 
-    ```bash
-    src_docs/build.sh serve
-    ```
+1. Preview the site:
 
-    Open `http://127.0.0.1:8000` in a browser. The page reloads when you save a file.
+   ```bash
+   src_docs/build.sh serve
+   ```
 
-3. Build the site into `docs/`:
+   Open `http://127.0.0.1:8000` in a browser. The page reloads when you save a file.
 
-    ```bash
-    src_docs/build.sh
-    ```
+1. Build the site into `docs/`:
 
-    The build runs in strict mode, so a warning, such as a link to a missing page, stops it.
+   ```bash
+   src_docs/build.sh
+   ```
+
+   The build runs in strict mode, so a warning, such as a link to a missing page, stops it.
 
 You do not need to commit `docs/` yourself. The `docs.yml` workflow rebuilds `docs/` and commits it on every push to `main` that changes `src_docs/`.
 
@@ -111,7 +112,7 @@ The `release.yml` workflow builds the wheel and source distribution from the tag
 ## Pull requests
 
 1. Create a branch from `main`.
-2. Make the change and add or update tests for it.
-3. Run the tests and `ruff`.
-4. If the change affects behaviour, update the pages in `src_docs/md/` and `CHANGELOG.md`.
-5. Open a pull request against `main`.
+1. Make the change and add or update tests for it.
+1. Run the tests and `ruff`.
+1. If the change affects behaviour, update the pages in `src_docs/md/` and `CHANGELOG.md`.
+1. Open a pull request against `main`.

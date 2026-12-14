@@ -21,23 +21,23 @@ The Python dependencies (`pikepdf`, `pypdf`, `ebooklib`, `pydantic`, `fire`, `ri
 
 1. Install VPW from PyPI:
 
-    ```bash
-    uv tool install vexy-pdf-werk
-    ```
+   ```bash
+   uv tool install vexy-pdf-werk
+   ```
 
-    Or, with pip:
+   Or, with pip:
 
-    ```bash
-    python -m pip install vexy-pdf-werk
-    ```
+   ```bash
+   python -m pip install vexy-pdf-werk
+   ```
 
-2. Check that the `vpw` command works:
+1. Check that the `vpw` command works:
 
-    ```bash
-    vpw version
-    ```
+   ```bash
+   vpw version
+   ```
 
-    The command prints `Vexy PDF Werk version` followed by the installed version.
+   The command prints `Vexy PDF Werk version` followed by the installed version.
 
 ## Install the external tools
 
@@ -51,23 +51,29 @@ Install the other tools with your system package manager.
 
 === "macOS"
 
-    ```bash
-    brew install ocrmypdf qpdf tesseract tesseract-lang ghostscript
-    ```
+````
+```bash
+brew install ocrmypdf qpdf tesseract tesseract-lang ghostscript
+```
+````
 
 === "Ubuntu and Debian"
 
-    ```bash
-    sudo apt-get update
-    sudo apt-get install ocrmypdf qpdf tesseract-ocr tesseract-ocr-eng ghostscript
-    ```
+````
+```bash
+sudo apt-get update
+sudo apt-get install ocrmypdf qpdf tesseract-ocr tesseract-ocr-eng ghostscript
+```
+````
 
 === "Windows"
 
-    ```bash
-    choco install qpdf tesseract ghostscript
-    python -m pip install ocrmypdf
-    ```
+````
+```bash
+choco install qpdf tesseract ghostscript
+python -m pip install ocrmypdf
+```
+````
 
 Check that VPW will find them:
 
@@ -78,17 +84,17 @@ tesseract --version
 ```
 
 !!! note "Tool paths"
-    VPW looks up `ocrmypdf` and `qpdf` on `PATH` only. The `tesseract_path` setting and the `TESSERACT_PATH` environment variable are stored, but `ocrmypdf` still finds Tesseract on its own. See [Configuration](configuration.md).
+VPW looks up `ocrmypdf` and `qpdf` on `PATH` only. The `tesseract_path` setting and the `TESSERACT_PATH` environment variable are stored, but `ocrmypdf` still finds Tesseract on its own. See [Configuration](configuration.md).
 
 ## Optional Markdown converters
 
 Without extra packages, VPW extracts text with PyPDF (the `basic` backend). Three other backends become available when you install their packages into the same environment as VPW:
 
-| Backend | Package to install | Import VPW checks |
-|---|---|---|
-| `marker` | `marker-pdf` | `marker.converters.pdf.PdfConverter` |
-| `docling` | `docling` | `docling.document_converter.DocumentConverter` |
-| `markitdown` | `markitdown` | `markitdown.MarkItDown` |
+| Backend      | Package to install | Import VPW checks                              |
+| ------------ | ------------------ | ---------------------------------------------- |
+| `marker`     | `marker-pdf`       | `marker.converters.pdf.PdfConverter`           |
+| `docling`    | `docling`          | `docling.document_converter.DocumentConverter` |
+| `markitdown` | `markitdown`       | `markitdown.MarkItDown`                        |
 
 To add a backend to a uv tool install:
 
@@ -103,7 +109,7 @@ python -m pip install marker-pdf
 ```
 
 !!! warning "No extras for converters"
-    The package defines no `[all]` or `[epub]` extra that installs these converters. Install each one by name. `ebooklib`, which the ePub step needs, is already a core dependency.
+The package defines no `[all]` or `[epub]` extra that installs these converters. Install each one by name. `ebooklib`, which the ePub step needs, is already a core dependency.
 
 With `markdown_backend = "auto"` (the default), VPW uses the first backend it can import, in this order: `marker`, `docling`, `markitdown`, `basic`. See [Configuration](configuration.md#conversion-section).
 
@@ -111,21 +117,21 @@ With `markdown_backend = "auto"` (the default), VPW uses the first backend it ca
 
 1. Clone the repository:
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-pdf-werk
-    cd vexy-pdf-werk
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-pdf-werk
+   cd vexy-pdf-werk
+   ```
 
-2. Create the environment and install the package with its test tools:
+1. Create the environment and install the package with its test tools:
 
-    ```bash
-    uv sync --extra test
-    ```
+   ```bash
+   uv sync --extra test
+   ```
 
-3. Run the command from the environment:
+1. Run the command from the environment:
 
-    ```bash
-    uv run vpw version
-    ```
+   ```bash
+   uv run vpw version
+   ```
 
 The version number comes from the latest Git tag. `hatch-vcs` writes it to `src/vexy_pdf_werk/_version.py` when the package is built or installed. If that file is missing, `vexy_pdf_werk.__version__` falls back to `0.0.0+dev`.

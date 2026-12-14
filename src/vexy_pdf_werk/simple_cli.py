@@ -57,7 +57,7 @@ class SimplePDFConverter:
             console.print(f"[red]File not found: {pdf_path}[/red]")
             return 1
 
-        if not input_path.suffix.lower() == '.pdf':
+        if not input_path.suffix.lower() == ".pdf":
             console.print(f"[red]Not a PDF file: {pdf_path}[/red]")
             return 1
 
@@ -68,7 +68,7 @@ class SimplePDFConverter:
         output_path.mkdir(parents=True, exist_ok=True)
 
         # Parse formats
-        requested_formats = [f.strip() for f in formats.split(',')]
+        requested_formats = [f.strip() for f in formats.split(",")]
 
         console.print(f"Converting [cyan]{input_path.name}[/cyan] to {', '.join(requested_formats)}")
 
@@ -83,43 +83,40 @@ class SimplePDFConverter:
             results = []
 
             # Process formats
-            if 'pdfa' in requested_formats:
+            if "pdfa" in requested_formats:
                 enhanced_pdf_path = output_path / f"{input_path.stem}_enhanced.pdf"
                 result = await pdf_processor.create_better_pdf(input_path, enhanced_pdf_path)
                 if result.success:
                     console.print(f"✓ Created enhanced PDF")
-                    results.append('pdfa')
+                    results.append("pdfa")
 
             markdown_result = None
-            if 'markdown' in requested_formats or 'epub' in requested_formats:
+            if "markdown" in requested_formats or "epub" in requested_formats:
                 markdown_result = await markdown_generator.generate_markdown(input_path, output_path)
                 if markdown_result.success:
                     console.print(f"✓ Created {len(markdown_result.pages)} markdown files")
-                    if 'markdown' in requested_formats:
-                        results.append('markdown')
+                    if "markdown" in requested_formats:
+                        results.append("markdown")
 
-            if 'epub' in requested_formats and markdown_result and markdown_result.success:
+            if "epub" in requested_formats and markdown_result and markdown_result.success:
                 pdf_info = await pdf_processor.analyze_pdf(input_path)
                 epub_creator = EpubCreator(
-                    book_title=pdf_info.title or input_path.stem,
-                    author=pdf_info.author or "Unknown"
+                    book_title=pdf_info.title or input_path.stem, author=pdf_info.author or "Unknown"
                 )
                 epub_path = output_path / f"{input_path.stem}.epub"
                 epub_result = await epub_creator.create_epub(markdown_result, epub_path, input_path)
                 if epub_result.success:
                     console.print(f"✓ Created ePub")
-                    results.append('epub')
+                    results.append("epub")
 
-            if 'yaml' in requested_formats:
+            if "yaml" in requested_formats:
                 pdf_info = await pdf_processor.analyze_pdf(input_path)
                 metadata_extractor = MetadataExtractor()
-                metadata = metadata_extractor.extract_metadata(
-                    input_path, pdf_info, markdown_result, results, 0.0
-                )
+                metadata = metadata_extractor.extract_metadata(input_path, pdf_info, markdown_result, results, 0.0)
                 yaml_path = output_path / "metadata.yaml"
                 metadata_extractor.save_metadata_yaml(metadata, yaml_path)
                 console.print(f"✓ Created metadata")
-                results.append('yaml')
+                results.append("yaml")
 
             console.print(f"\n[green]Done![/green] Output: {output_path}")
             return 0

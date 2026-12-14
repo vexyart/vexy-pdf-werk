@@ -9,18 +9,21 @@ Vexy PDF Werk (VPW) is a Python package that converts PDF documents into multipl
 ## Features
 
 🔧 **Modern PDF Processing**
+
 - PDF/A conversion for long-term archival
 - OCR enhancement using OCRmyPDF
 - Quality optimization with qpdf
 - In-depth PDF analysis to detect text, images, and scanned documents.
 
 📚 **Multiple Output Formats**
+
 - Paginated Markdown documents with smart naming and YAML frontmatter.
 - ePub generation from Markdown content.
 - Structured bibliographic YAML metadata, including estimated word count and content preview.
 - Preserves original PDF alongside enhanced versions.
 
 🔄 **Advanced Conversion Options**
+
 - **Marker**: High-quality PDF-to-Markdown using state-of-the-art ML models
 - **MarkItDown**: Microsoft's robust document converter for complex layouts
 - **Docling**: IBM's advanced document understanding with structure recognition
@@ -28,6 +31,7 @@ Vexy PDF Werk (VPW) is a Python package that converts PDF documents into multipl
 - Automatic fallback system - if advanced converters aren't available, falls back to basic
 
 ⚙️ **Simple & Flexible**
+
 - Clean, simple CLI interface with sensible defaults
 - Platform-appropriate configuration storage
 - Graceful error handling with helpful messages
@@ -138,6 +142,7 @@ output/
 ## System Requirements
 
 ### Required Dependencies
+
 - Python 3.10+
 - ocrmypdf (needed by every `vpw process` run)
 - tesseract-ocr
@@ -147,11 +152,13 @@ output/
 ### Optional Dependencies for Advanced Converters
 
 **Install all advanced converters:**
+
 ```bash
 pip install vexy-pdf-werk[all]
 ```
 
 **Or install specific converters:**
+
 ```bash
 # High-quality ML-based conversion
 pip install marker-pdf
@@ -172,17 +179,20 @@ pip install ebooklib
 ### Installation Commands
 
 **Ubuntu/Debian:**
+
 ```bash
 sudo apt-get update
 sudo apt-get install tesseract-ocr tesseract-ocr-eng qpdf ghostscript pandoc
 ```
 
 **macOS:**
+
 ```bash
 brew install tesseract tesseract-lang qpdf ghostscript pandoc
 ```
 
 **Windows:**
+
 ```bash
 choco install tesseract qpdf ghostscript pandoc
 ```
@@ -242,6 +252,7 @@ PDF Input → Analysis → OCR Enhancement → Content Extraction → Format Gen
 - **`PDFProcessor`**: Handles OCR, PDF/A conversion, and analysis of PDF files using `ocrmypdf` and `qpdf`.
 
 - **`MarkdownGenerator`**: Intelligent PDF-to-Markdown conversion with multiple backends:
+
   - **`MarkerConverter`**: High-quality conversion using marker-pdf's ML models
   - **`DoclingConverter`**: Advanced document understanding using IBM's docling
   - **`MarkItDownConverter`**: Robust conversion using Microsoft's markitdown
@@ -289,12 +300,12 @@ hatch run lint:fmt
 ## Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes following the code quality standards
-4. Run tests and linting
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
+1. Create a feature branch (`git checkout -b feature/amazing-feature`)
+1. Make your changes following the code quality standards
+1. Run tests and linting
+1. Commit your changes (`git commit -m 'Add amazing feature'`)
+1. Push to the branch (`git push origin feature/amazing-feature`)
+1. Open a Pull Request
 
 ## License
 
@@ -310,6 +321,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Integration with advanced document conversion libraries (Marker, Docling, MarkItDown)
 - Inspired by the need for better PDF accessibility and archival
 
----
+______________________________________________________________________
 
 **Project Status**: Under active development

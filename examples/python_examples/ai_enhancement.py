@@ -232,6 +232,7 @@ def process_pdf_with_ai_enhancement(pdf_path: Path, available_services: list[str
 
         # Configure the processor for AI enhancement
         from vexy_pdf_werk.config import VPWConfig
+
         config = VPWConfig()
         config.ai.enabled = True
         config.ai.provider = service_name
@@ -287,7 +288,7 @@ enhancement_service: {service_name}
 ---
 *This content was enhanced using AI-powered text correction and structure improvement.*
 """
-                page_file.write_text(enhanced_content, encoding='utf-8')
+                page_file.write_text(enhanced_content, encoding="utf-8")
                 print(f"   ✓ Saved enhanced: {page_file.name}")
 
     except Exception as e:
@@ -307,18 +308,18 @@ def demonstrate_ai_configuration():
             "text_correction_enabled": True,
             "timeout_seconds": 60,
             "max_retries": 3,
-            "fallback_to_basic": True
+            "fallback_to_basic": True,
         },
         "ai_prompts": {
             "correction_prompt": "Fix OCR errors and improve text quality",
             "structure_prompt": "Enhance document structure and formatting",
-            "custom_instructions": "Preserve technical terms and proper nouns"
+            "custom_instructions": "Preserve technical terms and proper nouns",
         },
         "ai_limits": {
             "max_text_length": 8000,  # tokens
             "batch_size": 5,  # pages per request
-            "rate_limit_delay": 1.0  # seconds between requests
-        }
+            "rate_limit_delay": 1.0,  # seconds between requests
+        },
     }
 
     print("AI Configuration Options:")

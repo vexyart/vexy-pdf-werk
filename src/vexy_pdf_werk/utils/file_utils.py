@@ -64,11 +64,7 @@ def safe_copy_file(src: Path, dst: Path, preserve_metadata: bool = True) -> Path
         raise
 
 
-def generate_output_filename(
-    input_path: Path,
-    output_format: str,
-    suffix: str | None = None
-) -> str:
+def generate_output_filename(input_path: Path, output_format: str, suffix: str | None = None) -> str:
     """
     Generate standardized output filename.
 
@@ -83,18 +79,13 @@ def generate_output_filename(
     stem = input_path.stem
 
     # Format-specific extensions
-    format_extensions = {
-        'pdfa': '.pdf',
-        'markdown': '.md',
-        'epub': '.epub',
-        'yaml': '.yaml'
-    }
+    format_extensions = {"pdfa": ".pdf", "markdown": ".md", "epub": ".epub", "yaml": ".yaml"}
 
-    extension = format_extensions.get(output_format, f'.{output_format}')
+    extension = format_extensions.get(output_format, f".{output_format}")
 
     if suffix:
         return f"{stem}_{suffix}{extension}"
-    if output_format == 'pdfa':
+    if output_format == "pdfa":
         return f"{stem}_enhanced{extension}"
     return f"{stem}{extension}"
 
@@ -137,4 +128,3 @@ def find_tool_path(tool_name: str) -> str | None:
     else:
         logger.warning(f"Tool {tool_name} not found in PATH")
     return path
-

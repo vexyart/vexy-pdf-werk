@@ -27,14 +27,14 @@ class TestPDFProcessor:
     @pytest.fixture
     def processor(self, config):
         """Create a PDFProcessor instance."""
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
             return PDFProcessor(config)
 
     @pytest.fixture
     def sample_pdf(self):
         """Create a sample PDF file for testing."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create a minimal PDF using a simpler approach
 
             # Create PDF with reportlab
@@ -58,8 +58,8 @@ class TestPDFProcessor:
         assert isinstance(pdf_info, PDFInfo)
         assert pdf_info.path == sample_pdf
         assert pdf_info.pages >= 1
-        assert pdf_info.title == 'Test Document'
-        assert pdf_info.author == 'Test Author'
+        assert pdf_info.title == "Test Document"
+        assert pdf_info.author == "Test Author"
         assert pdf_info.creation_date is not None
 
     @pytest.mark.asyncio
@@ -83,7 +83,7 @@ class TestPDFProcessor:
     @pytest.mark.asyncio
     async def test_analyze_pdf_with_corrupted_file(self, processor):
         """Test PDF analysis with corrupted file raises appropriate error."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Write invalid PDF content
             temp_file.write(b"Not a PDF file")
             temp_file.flush()
@@ -99,7 +99,7 @@ class TestPDFProcessor:
     @pytest.mark.asyncio
     async def test_analyze_pdf_with_metadata_missing(self, processor):
         """Test PDF analysis handles missing metadata gracefully."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create PDF without metadata
 
             c = canvas.Canvas(temp_file.name, pagesize=letter)
@@ -114,15 +114,15 @@ class TestPDFProcessor:
                 pdf_info = await processor.analyze_pdf(pdf_path)
 
                 # Reportlab sets default metadata, so check for defaults or None
-                assert pdf_info.title in [None, '', 'untitled']
-                assert pdf_info.author in [None, '', 'anonymous']
+                assert pdf_info.title in [None, "", "untitled"]
+                assert pdf_info.author in [None, "", "anonymous"]
                 assert pdf_info.pages == 1
             finally:
                 pdf_path.unlink()
 
     def test_processor_initialization_with_missing_tools(self, config):
         """Test processor initialization fails gracefully with missing external tools."""
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = None  # Tool not found
 
             with pytest.raises(RuntimeError, match=r"Required tool.*not found"):
@@ -134,7 +134,7 @@ class TestPDFProcessor:
         config.tesseract_path = "/custom/tesseract"
         config.qpdf_path = "/custom/qpdf"
 
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
 
             processor = PDFProcessor(config)
@@ -143,15 +143,15 @@ class TestPDFProcessor:
     @pytest.mark.asyncio
     async def test_analyze_pdf_performance_with_large_pdf(self, processor):
         """Test PDF analysis performs reasonably with larger PDFs."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create PDF with multiple pages
 
             c = canvas.Canvas(temp_file.name, pagesize=letter)
-            c.setTitle('Large Test Document')
+            c.setTitle("Large Test Document")
 
             # Add multiple pages to simulate larger document
             for i in range(10):
-                c.drawString(100, 750, f"Page {i+1} content")
+                c.drawString(100, 750, f"Page {i + 1} content")
                 c.showPage()
 
             c.save()
@@ -189,7 +189,7 @@ class TestPDFInfoDataClass:
             has_images=True,
             title="Test Document",
             author="Test Author",
-            creation_date="2024-01-01"
+            creation_date="2024-01-01",
         )
 
         assert pdf_info.path == pdf_path
@@ -205,13 +205,7 @@ class TestPDFInfoDataClass:
         """Test PDFInfo works with minimal required fields."""
         pdf_path = Path("/test/document.pdf")
 
-        pdf_info = PDFInfo(
-            path=pdf_path,
-            pages=1,
-            has_text=False,
-            is_scanned=True,
-            has_images=False
-        )
+        pdf_info = PDFInfo(path=pdf_path, pages=1, has_text=False, is_scanned=True, has_images=False)
 
         assert pdf_info.title is None
         assert pdf_info.author is None
@@ -229,14 +223,14 @@ class TestPDFProcessorAdvanced:
     @pytest.fixture
     def processor(self, config):
         """Create a PDFProcessor instance."""
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
             return PDFProcessor(config)
 
     @pytest.fixture
     def sample_pdf(self):
         """Create a sample PDF file for testing."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create a minimal PDF using a simpler approach
 
             # Create PDF with reportlab
@@ -260,8 +254,8 @@ class TestPDFProcessorAdvanced:
         assert isinstance(pdf_info, PDFInfo)
         assert pdf_info.path == sample_pdf
         assert pdf_info.pages >= 1
-        assert pdf_info.title == 'Test Document'
-        assert pdf_info.author == 'Test Author'
+        assert pdf_info.title == "Test Document"
+        assert pdf_info.author == "Test Author"
         assert pdf_info.creation_date is not None
 
     @pytest.mark.asyncio
@@ -285,7 +279,7 @@ class TestPDFProcessorAdvanced:
     @pytest.mark.asyncio
     async def test_analyze_pdf_with_corrupted_file(self, processor):
         """Test PDF analysis with corrupted file raises appropriate error."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Write invalid PDF content
             temp_file.write(b"Not a PDF file")
             temp_file.flush()
@@ -301,7 +295,7 @@ class TestPDFProcessorAdvanced:
     @pytest.mark.asyncio
     async def test_analyze_pdf_with_metadata_missing(self, processor):
         """Test PDF analysis handles missing metadata gracefully."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create PDF without metadata
 
             c = canvas.Canvas(temp_file.name, pagesize=letter)
@@ -316,15 +310,15 @@ class TestPDFProcessorAdvanced:
                 pdf_info = await processor.analyze_pdf(pdf_path)
 
                 # Reportlab sets default metadata, so check for defaults or None
-                assert pdf_info.title in [None, '', 'untitled']
-                assert pdf_info.author in [None, '', 'anonymous']
+                assert pdf_info.title in [None, "", "untitled"]
+                assert pdf_info.author in [None, "", "anonymous"]
                 assert pdf_info.pages == 1
             finally:
                 pdf_path.unlink()
 
     def test_processor_initialization_with_missing_tools(self, config):
         """Test processor initialization fails gracefully with missing external tools."""
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = None  # Tool not found
 
             with pytest.raises(RuntimeError, match=r"Required tool.*not found"):
@@ -336,7 +330,7 @@ class TestPDFProcessorAdvanced:
         config.tesseract_path = "/custom/tesseract"
         config.qpdf_path = "/custom/qpdf"
 
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
 
             processor = PDFProcessor(config)
@@ -345,15 +339,15 @@ class TestPDFProcessorAdvanced:
     @pytest.mark.asyncio
     async def test_analyze_pdf_performance_with_large_pdf(self, processor):
         """Test PDF analysis performs reasonably with larger PDFs."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create PDF with multiple pages
 
             c = canvas.Canvas(temp_file.name, pagesize=letter)
-            c.setTitle('Large Test Document')
+            c.setTitle("Large Test Document")
 
             # Add multiple pages to simulate larger document
             for i in range(10):
-                c.drawString(100, 750, f"Page {i+1} content")
+                c.drawString(100, 750, f"Page {i + 1} content")
                 c.showPage()
 
             c.save()
@@ -386,14 +380,15 @@ class TestPDFProcessorAdvanced:
         mock_ai_service = AsyncMock()
         mock_ai_service.enhance_pdf_structure.return_value = "- old\n+ new"
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = mock_ai_service
 
             # Mock the QDFProcessor methods
-            with patch.object(processor.qdf_processor, 'pdf_to_qdf_json', new_callable=AsyncMock) as mock_to_json, \
-                 patch.object(processor.qdf_processor, 'extract_text_from_qdf') as mock_extract_text, \
-                 patch.object(processor.qdf_processor, 'apply_diff_to_qdf') as mock_apply_diff:
-
+            with (
+                patch.object(processor.qdf_processor, "pdf_to_qdf_json", new_callable=AsyncMock) as mock_to_json,
+                patch.object(processor.qdf_processor, "extract_text_from_qdf") as mock_extract_text,
+                patch.object(processor.qdf_processor, "apply_diff_to_qdf") as mock_apply_diff,
+            ):
                 # Setup mock return values
                 mock_to_json.return_value = {"is_qdf": True}
                 mock_extract_text.return_value = "some text"
@@ -429,7 +424,7 @@ class TestPDFProcessorAdvanced:
         with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             output_path = Path(temp_file.name)
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = None  # No AI service available
 
             await processor._enhance_with_ai_structure(sample_pdf, output_path)
@@ -452,14 +447,15 @@ class TestPDFProcessorAdvanced:
         mock_ai_service = AsyncMock()
         mock_ai_service.enhance_pdf_structure.return_value = ""
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = mock_ai_service
 
             # Mock QDF processor methods
-            with patch.object(processor.qdf_processor, 'pdf_to_qdf_json', new_callable=AsyncMock) as mock_to_json, \
-                 patch.object(processor.qdf_processor, 'extract_text_from_qdf') as mock_extract_text, \
-                 patch.object(processor.qdf_processor, 'apply_diff_to_qdf') as mock_apply_diff:
-
+            with (
+                patch.object(processor.qdf_processor, "pdf_to_qdf_json", new_callable=AsyncMock) as mock_to_json,
+                patch.object(processor.qdf_processor, "extract_text_from_qdf") as mock_extract_text,
+                patch.object(processor.qdf_processor, "apply_diff_to_qdf") as mock_apply_diff,
+            ):
                 mock_to_json.return_value = {"test": "qdf"}
                 mock_extract_text.return_value = "some text content"
                 mock_apply_diff.return_value = {"test": "qdf"}
@@ -484,12 +480,13 @@ class TestPDFProcessorAdvanced:
         mock_ai_service = AsyncMock()
         mock_ai_service.enhance_pdf_structure.return_value = "+ new content"
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = mock_ai_service
 
-            with patch.object(processor.qdf_processor, 'pdf_to_qdf_json', new_callable=AsyncMock) as mock_to_json, \
-                 patch.object(processor.qdf_processor, 'extract_text_from_qdf') as mock_extract_text:
-
+            with (
+                patch.object(processor.qdf_processor, "pdf_to_qdf_json", new_callable=AsyncMock) as mock_to_json,
+                patch.object(processor.qdf_processor, "extract_text_from_qdf") as mock_extract_text,
+            ):
                 mock_to_json.return_value = {"test": "qdf"}
                 mock_extract_text.return_value = ""  # No text content
 
@@ -515,12 +512,13 @@ class TestPDFProcessorAdvanced:
         caplog.set_level(logging.ERROR)
         handler_id = logger.add(caplog.handler, format="{message}")
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = mock_ai_service
 
-            with patch.object(processor.qdf_processor, 'pdf_to_qdf_json', new_callable=AsyncMock) as mock_to_json, \
-                 patch.object(processor.qdf_processor, 'extract_text_from_qdf') as mock_extract_text:
-
+            with (
+                patch.object(processor.qdf_processor, "pdf_to_qdf_json", new_callable=AsyncMock) as mock_to_json,
+                patch.object(processor.qdf_processor, "extract_text_from_qdf") as mock_extract_text,
+            ):
                 mock_to_json.return_value = {"test": "qdf"}
                 mock_extract_text.return_value = "some text"
 
@@ -548,11 +546,11 @@ class TestPDFProcessorAdvanced:
         caplog.set_level(logging.ERROR)
         handler_id = logger.add(caplog.handler, format="{message}")
 
-        with patch('vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service') as mock_create_service:
+        with patch("vexy_pdf_werk.core.pdf_processor.AIServiceFactory.create_service") as mock_create_service:
             mock_create_service.return_value = mock_ai_service
 
             # Mock QDF processor to throw exception
-            with patch.object(processor.qdf_processor, 'pdf_to_qdf_json', new_callable=AsyncMock) as mock_to_json:
+            with patch.object(processor.qdf_processor, "pdf_to_qdf_json", new_callable=AsyncMock) as mock_to_json:
                 mock_to_json.side_effect = RuntimeError("QDF conversion failed")
 
                 await processor._enhance_with_ai_structure(sample_pdf, output_path)

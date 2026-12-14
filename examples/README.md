@@ -1,5 +1,6 @@
 # this_file: examples/README.md
----
+
+______________________________________________________________________
 
 # Vexy PDF Werk Examples
 
@@ -161,10 +162,10 @@ choco install tesseract qpdf ghostscript pandoc
 To add new examples:
 
 1. Place sample PDFs in `data/` directory
-2. Create Python examples in `python_examples/`
-3. Create shell scripts in `shell_examples/`
-4. Update this README with new example descriptions
-5. Test examples with the provided sample data
+1. Create Python examples in `python_examples/`
+1. Create shell scripts in `shell_examples/`
+1. Update this README with new example descriptions
+1. Test examples with the provided sample data
 
 ## Support
 

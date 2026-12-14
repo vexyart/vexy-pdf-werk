@@ -30,12 +30,16 @@ warmly welcome our new owners to the
 Drylab family: Unni Jacobsen, Torstein Jahr,
 Suzanne Bolstad, Eivind Bergene, Turid Brun,
 Vigdis Trondsen, Lea Blindheim, Kristine
+
 ## 34meetingsmeetings
+
 ## NY · SFNY · SF
+
 ## LA · LLA · LVV
-Academy of Motion Picture Arts and Sciences  · Alesha & Jamie Metzger  · Amazon
-AWS · Apple  · Caitlin Burns, PGA  · Carlos Melcer  · Chimne y L .A. · Dado V alentic ·
+
+Academy of Motion Picture Arts and Sciences · Alesha & Jamie Metzger · Amazon
+AWS · Apple · Caitlin Burns, PGA · Carlos Melcer · Chimne y L .A. · Dado V alentic ·
 Dave Stump · DIT WIT · ERA NYC · Facebook · Fancy Film · FilmLight · Geo Labelle ·
-Google · IBM  · Inno vation Norwa y (NY C) · Inno vation Norwa y (SF)  · International
-Cinematographers Guild  · NBC  · L ocal 871  · Netflix  · P omfort · Radiant Images  ·
+Google · IBM · Inno vation Norwa y (NY C) · Inno vation Norwa y (SF) · International
+Cinematographers Guild · NBC · L ocal 871 · Netflix · P omfort · Radiant Images ·
 Screening Room · Signiant · Moods of Norway · Tapad · Team Downey

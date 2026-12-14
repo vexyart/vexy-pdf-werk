@@ -3,7 +3,7 @@
 The `vpw` command is a thin layer over a few classes that you can use directly. Most methods are `async`, so call them from an event loop, for example with `asyncio.run()`.
 
 !!! note "Top-level names"
-    `from vexy_pdf_werk import Config, process_data, main` gives you legacy placeholders kept for backward compatibility. `process_data()` only returns a dictionary that points you to `vpw process`. Import the classes below from their modules instead.
+`from vexy_pdf_werk import Config, process_data, main` gives you legacy placeholders kept for backward compatibility. `process_data()` only returns a dictionary that points you to `vpw process`. Import the classes below from their modules instead.
 
 ## Convert a PDF to Markdown
 
@@ -31,20 +31,20 @@ asyncio.run(main())
 
 `generate_markdown(pdf_path, output_dir)` returns a `MarkdownResult`. When `success` is `True`, the files are already written to `output_dir`.
 
-| `MarkdownResult` field | Type | Meaning |
-|---|---|---|
-| `success` | `bool` | `False` when the conversion raised an error. |
-| `pages` | `list[MarkdownPage]` | Converted pages. Empty on failure. |
-| `error` | `str` or `None` | Error message on failure. |
-| `total_pages` | `int` | Number of pages converted. |
-| `processing_time` | `float` | Seconds spent converting. |
+| `MarkdownResult` field | Type                 | Meaning                                      |
+| ---------------------- | -------------------- | -------------------------------------------- |
+| `success`              | `bool`               | `False` when the conversion raised an error. |
+| `pages`                | `list[MarkdownPage]` | Converted pages. Empty on failure.           |
+| `error`                | `str` or `None`      | Error message on failure.                    |
+| `total_pages`          | `int`                | Number of pages converted.                   |
+| `processing_time`      | `float`              | Seconds spent converting.                    |
 
-| `MarkdownPage` field | Type | Meaning |
-|---|---|---|
-| `page_number` | `int` | 0-based index. |
-| `content` | `str` | Markdown text, without front matter. |
-| `title` | `str` or `None` | Title from the first line, if it qualifies. |
-| `slug` | `str` or `None` | Slug used in the file name. |
+| `MarkdownPage` field | Type            | Meaning                                     |
+| -------------------- | --------------- | ------------------------------------------- |
+| `page_number`        | `int`           | 0-based index.                              |
+| `content`            | `str`           | Markdown text, without front matter.        |
+| `title`              | `str` or `None` | Title from the first line, if it qualifies. |
+| `slug`               | `str` or `None` | Slug used in the file name.                 |
 
 To convert without writing files, call the converter directly:
 
@@ -111,12 +111,12 @@ extractor.save_metadata_yaml(metadata, Path("out/metadata.yaml"))
 
 Functions in `vexy_pdf_werk.config`:
 
-| Function | Purpose |
-|---|---|
-| `load_config(config_file=None)` | Read the TOML file (default: the user file) and environment variables into a `VPWConfig`. |
-| `save_config(config, config_file=None)` | Write a `VPWConfig` as TOML, creating the folder. |
-| `create_default_config()` | Write the defaults to the user file if it does not exist, and return them. |
-| `get_config_dir()` / `get_config_file()` | Return the user config folder or file path. |
+| Function                                 | Purpose                                                                                   |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `load_config(config_file=None)`          | Read the TOML file (default: the user file) and environment variables into a `VPWConfig`. |
+| `save_config(config, config_file=None)`  | Write a `VPWConfig` as TOML, creating the folder.                                         |
+| `create_default_config()`                | Write the defaults to the user file if it does not exist, and return them.                |
+| `get_config_dir()` / `get_config_file()` | Return the user config folder or file path.                                               |
 
 `VPWConfig` has the sections `processing` (`ProcessingConfig`), `conversion` (`ConversionConfig`), `ai` (`AIConfig`) and `output` (`OutputConfig`). They are Pydantic models, so you can build them in code:
 
@@ -128,9 +128,9 @@ config = VPWConfig(processing=ProcessingConfig(force_ocr=True, ocr_language="deu
 
 ## Utility functions
 
-| Function | Module | Purpose |
-|---|---|---|
-| `validate_pdf_file(path)` | `vexy_pdf_werk.utils.validation` | Raise `FileNotFoundError` or `ValueError` if the path is not a readable, non-empty PDF with pages. |
-| `validate_formats(formats)` | `vexy_pdf_werk.utils.validation` | Lowercase, de-duplicate and check a list of format keys. |
-| `generate_page_slug(content, max_length=50)` | `vexy_pdf_werk.utils.slug_utils` | Make a file-name slug from page text. |
-| `find_tool_path(tool_name)` | `vexy_pdf_werk.utils.file_utils` | Return the full path of a command on `PATH`, or `None`. |
+| Function                                     | Module                           | Purpose                                                                                            |
+| -------------------------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `validate_pdf_file(path)`                    | `vexy_pdf_werk.utils.validation` | Raise `FileNotFoundError` or `ValueError` if the path is not a readable, non-empty PDF with pages. |
+| `validate_formats(formats)`                  | `vexy_pdf_werk.utils.validation` | Lowercase, de-duplicate and check a list of format keys.                                           |
+| `generate_page_slug(content, max_length=50)` | `vexy_pdf_werk.utils.slug_utils` | Make a file-name slug from page text.                                                              |
+| `find_tool_path(tool_name)`                  | `vexy_pdf_werk.utils.file_utils` | Return the full path of a command on `PATH`, or `None`.                                            |

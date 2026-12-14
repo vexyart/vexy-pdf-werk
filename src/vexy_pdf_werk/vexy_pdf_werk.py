@@ -55,7 +55,7 @@ def process_data(data: list[Any], config: Config | None = None, *, debug: bool =
     result: dict[str, Any] = {
         "status": "legacy_interface",
         "config_used": config is not None,
-        "recommendation": "Use 'vpw process <pdf_path>' for full PDF processing"
+        "recommendation": "Use 'vpw process <pdf_path>' for full PDF processing",
     }
     return result
 
@@ -79,11 +79,7 @@ def main() -> None:
         logger.info("Starting vexy_pdf_werk legacy interface")
 
         # Create example configuration
-        config = Config(
-            name="default",
-            value="test",
-            options={"mode": "legacy", "version": "1.0"}
-        )
+        config = Config(name="default", value="test", options={"mode": "legacy", "version": "1.0"})
 
         # Process empty data as example (legacy behavior)
         try:

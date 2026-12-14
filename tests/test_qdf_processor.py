@@ -32,18 +32,9 @@ def sample_qdf_json():
     return {
         "qpdf": ["--qdf", "--json"],
         "objects": {
-            "1 0": {
-                "stream": {
-                    "dict": "2 0",
-                    "data": "BT /F1 12 Tf 100 750 Td (Hello World) Tj ET"
-                }
-            },
-            "2 0": {
-                "value": {
-                    "Length": "41"
-                }
-            }
-        }
+            "1 0": {"stream": {"dict": "2 0", "data": "BT /F1 12 Tf 100 750 Td (Hello World) Tj ET"}},
+            "2 0": {"value": {"Length": "41"}},
+        },
     }
 
 
@@ -148,14 +139,7 @@ def test_apply_diff_to_qdf_deletion(qpdf_processor):
     # Create a QDF with multiple text streams for this test
     multi_stream_qdf = {
         "qpdf": ["--qdf", "--json"],
-        "objects": {
-            "1 0": {
-                "stream": {
-                    "dict": "2 0",
-                    "data": "First line\nSecond line\nThird line"
-                }
-            }
-        }
+        "objects": {"1 0": {"stream": {"dict": "2 0", "data": "First line\nSecond line\nThird line"}}},
     }
 
     diff = """--- a/text
@@ -174,14 +158,7 @@ def test_apply_diff_to_qdf_deletion(qpdf_processor):
 
 def test_apply_diff_to_qdf_no_text_content(qpdf_processor):
     """Test applying diff to QDF with no text content."""
-    empty_qdf = {
-        "qpdf": ["--qdf", "--json"],
-        "objects": {
-            "1 0": {
-                "value": {"Length": "0"}
-            }
-        }
-    }
+    empty_qdf = {"qpdf": ["--qdf", "--json"], "objects": {"1 0": {"value": {"Length": "0"}}}}
 
     diff = "+New content"
     result = qpdf_processor.apply_diff_to_qdf(empty_qdf, diff)

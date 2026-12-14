@@ -66,7 +66,7 @@ def check_prerequisites():
     try:
         result = subprocess.run(["uv", "--version"], capture_output=True, text=True)
         if result.returncode == 0:
-            version = result.stdout.strip().split('\n')[0]
+            version = result.stdout.strip().split("\n")[0]
             print(f"✅ uv: {version}")
         else:
             print("❌ uv: Not found")
@@ -76,6 +76,7 @@ def check_prerequisites():
     # Check for vexy-pdf-werk package
     try:
         import vexy_pdf_werk
+
         print(f"✅ Vexy PDF Werk: Installed")
     except ImportError:
         print(f"⚠️  Vexy PDF Werk: Not installed (will use development version)")

@@ -20,10 +20,7 @@ class TestDocumentMetadata:
     def test_metadata_creation_minimal(self):
         """Test metadata creation with minimal required fields."""
         metadata = DocumentMetadata(
-            source_file="test.pdf",
-            source_size_bytes=1024,
-            processed_at="2025-01-15T10:30:00+00:00",
-            pdf_pages=5
+            source_file="test.pdf", source_size_bytes=1024, processed_at="2025-01-15T10:30:00+00:00", pdf_pages=5
         )
 
         assert metadata.source_file == "test.pdf"
@@ -52,7 +49,7 @@ class TestDocumentMetadata:
             estimated_word_count=5000,
             first_page_preview="This document covers...",
             formats_generated=["markdown", "epub", "yaml"],
-            processing_time_seconds=15.5
+            processing_time_seconds=15.5,
         )
 
         assert metadata.source_file == "document.pdf"
@@ -64,10 +61,7 @@ class TestDocumentMetadata:
     def test_metadata_to_dict(self):
         """Test conversion of metadata to dictionary."""
         metadata = DocumentMetadata(
-            source_file="test.pdf",
-            source_size_bytes=1024,
-            processed_at="2025-01-15T10:30:00+00:00",
-            pdf_pages=10
+            source_file="test.pdf", source_size_bytes=1024, processed_at="2025-01-15T10:30:00+00:00", pdf_pages=10
         )
 
         # Use dataclass asdict functionality
@@ -97,7 +91,7 @@ class TestMetadataExtractor:
             has_images=True,
             title="Sample PDF Document",
             author="Jane Smith",
-            creation_date="2024-11-15"
+            creation_date="2024-11-15",
         )
 
     @pytest.fixture
@@ -108,14 +102,14 @@ class TestMetadataExtractor:
                 page_number=0,
                 content="# Introduction\n\nThis is the introduction to our document.",
                 title="Introduction",
-                slug="introduction"
+                slug="introduction",
             ),
             MarkdownPage(
                 page_number=1,
                 content="# Chapter 1\n\nThis chapter discusses the main concepts.",
                 title="Chapter 1",
-                slug="chapter-1"
-            )
+                slug="chapter-1",
+            ),
         ]
         return MarkdownResult(success=True, pages=pages, total_pages=2)
 
@@ -132,8 +126,8 @@ class TestMetadataExtractor:
     def test_extractor_initialization(self, extractor):
         """Test MetadataExtractor initialization."""
         assert extractor is not None
-        assert hasattr(extractor, 'extract_metadata')
-        assert hasattr(extractor, 'save_metadata_yaml')
+        assert hasattr(extractor, "extract_metadata")
+        assert hasattr(extractor, "save_metadata_yaml")
 
     def test_calculate_word_count(self, extractor, sample_markdown_result):
         """Test word count calculation from markdown content."""
@@ -192,7 +186,7 @@ class TestMetadataExtractor:
             temp_file.write(b"dummy pdf content" * 128)  # ~2KB file
             temp_file.flush()
 
-            with patch('vexy_pdf_werk.core.metadata_extractor.datetime') as mock_datetime:
+            with patch("vexy_pdf_werk.core.metadata_extractor.datetime") as mock_datetime:
                 mock_now = datetime(2025, 1, 15, 10, 30, 0, tzinfo=timezone.utc)
                 mock_datetime.now.return_value = mock_now
 
@@ -201,7 +195,7 @@ class TestMetadataExtractor:
                     pdf_info=sample_pdf_info,
                     markdown_result=sample_markdown_result,
                     formats_generated=formats_completed,
-                    processing_time=processing_time
+                    processing_time=processing_time,
                 )
 
         # Verify all metadata fields
@@ -224,13 +218,7 @@ class TestMetadataExtractor:
     def test_extract_metadata_minimal(self, extractor):
         """Test metadata extraction with minimal inputs."""
         # Create minimal PDFInfo since it's required
-        minimal_pdf_info = PDFInfo(
-            path=Path("minimal.pdf"),
-            pages=1,
-            has_text=False,
-            is_scanned=True,
-            has_images=False
-        )
+        minimal_pdf_info = PDFInfo(path=Path("minimal.pdf"), pages=1, has_text=False, is_scanned=True, has_images=False)
 
         with tempfile.NamedTemporaryFile(suffix=".pdf") as temp_file:
             pdf_path = Path(temp_file.name)
@@ -241,7 +229,7 @@ class TestMetadataExtractor:
             # Update PDFInfo to use the actual temp path
             minimal_pdf_info.path = pdf_path
 
-            with patch('vexy_pdf_werk.core.metadata_extractor.datetime') as mock_datetime:
+            with patch("vexy_pdf_werk.core.metadata_extractor.datetime") as mock_datetime:
                 mock_now = datetime(2025, 1, 15, 10, 30, 0, tzinfo=timezone.utc)
                 mock_datetime.now.return_value = mock_now
 
@@ -250,7 +238,7 @@ class TestMetadataExtractor:
                     pdf_info=minimal_pdf_info,
                     markdown_result=None,
                     formats_generated=[],
-                    processing_time=0.0
+                    processing_time=0.0,
                 )
 
             assert metadata.source_file == pdf_path.name
@@ -268,7 +256,7 @@ class TestMetadataExtractor:
             processed_at="2025-01-15T10:30:00+00:00",
             pdf_pages=5,
             estimated_word_count=100,
-            formats_generated=["markdown"]
+            formats_generated=["markdown"],
         )
 
         extractor.save_metadata_yaml(metadata, temp_yaml_path)
@@ -276,7 +264,7 @@ class TestMetadataExtractor:
         # Verify file was created and contains expected content
         assert temp_yaml_path.exists()
 
-        content = temp_yaml_path.read_text(encoding='utf-8')
+        content = temp_yaml_path.read_text(encoding="utf-8")
         assert "source_file: test.pdf" in content
         assert "source_size_bytes: 1024" in content
         assert "pages: 5" in content
@@ -292,7 +280,7 @@ class TestMetadataExtractor:
                 source_file="test.pdf",
                 source_size_bytes=1024,
                 processed_at="2025-01-15T10:30:00+00:00",
-                pdf_pages=5  # Required field
+                pdf_pages=5,  # Required field
             )
 
             extractor.save_metadata_yaml(metadata, nested_path)
@@ -309,12 +297,12 @@ class TestMetadataExtractor:
             pdf_pages=3,  # Required field
             pdf_title=None,
             pdf_author=None,
-            estimated_word_count=0  # Default value, not None
+            estimated_word_count=0,  # Default value, not None
         )
 
         extractor.save_metadata_yaml(metadata, temp_yaml_path)
 
-        content = temp_yaml_path.read_text(encoding='utf-8')
+        content = temp_yaml_path.read_text(encoding="utf-8")
         assert "source_file: test.pdf" in content
         # Title and author are omitted from YAML when None (per _clean_metadata_dict)
         assert "pdf_title:" not in content  # None values are filtered out
@@ -332,7 +320,7 @@ class TestMetadataExtractor:
             temp_file.write(b"integration test content" * 64)  # ~1.5KB file
             temp_file.flush()
 
-            with patch('vexy_pdf_werk.core.metadata_extractor.datetime') as mock_datetime:
+            with patch("vexy_pdf_werk.core.metadata_extractor.datetime") as mock_datetime:
                 mock_now = datetime(2025, 1, 15, 10, 30, 0, tzinfo=timezone.utc)
                 mock_datetime.now.return_value = mock_now
 
@@ -342,7 +330,7 @@ class TestMetadataExtractor:
                     pdf_info=sample_pdf_info,
                     markdown_result=sample_markdown_result,
                     formats_generated=["markdown", "epub", "yaml"],
-                    processing_time=8.3
+                    processing_time=8.3,
                 )
 
             # Save to YAML
@@ -352,7 +340,7 @@ class TestMetadataExtractor:
             assert temp_yaml_path.exists()
 
             # Verify content
-            content = temp_yaml_path.read_text(encoding='utf-8')
+            content = temp_yaml_path.read_text(encoding="utf-8")
             assert f"source_file: {pdf_path.name}" in content
             assert "title: Sample PDF Document" in content  # Nested under pdf_info
             assert "author: Jane Smith" in content  # Nested under pdf_info
@@ -378,7 +366,7 @@ class TestMetadataExtractorEdgeCases:
                 page_number=0,
                 content="# Header with-hyphens and_underscores\n\n**Bold** *italic* text.",
                 title="Special Characters",
-                slug="special"
+                slug="special",
             )
         ]
         result = MarkdownResult(success=True, pages=pages, total_pages=1)
@@ -392,17 +380,9 @@ class TestMetadataExtractorEdgeCases:
         # Create content with meaningful lines (not just repeated text in one line)
         long_content = (
             "This is the first line of very long content.\n"
-            "This is the second line that continues the document.\n"
-            + ("This is additional content. " * 20)
+            "This is the second line that continues the document.\n" + ("This is additional content. " * 20)
         )
-        pages = [
-            MarkdownPage(
-                page_number=0,
-                content=long_content,
-                title="Long Content",
-                slug="long"
-            )
-        ]
+        pages = [MarkdownPage(page_number=0, content=long_content, title="Long Content", slug="long")]
         result = MarkdownResult(success=True, pages=pages, total_pages=1)
 
         preview = extractor._get_first_page_preview(result)
@@ -417,7 +397,7 @@ class TestMetadataExtractorEdgeCases:
                 page_number=0,
                 content="# **Bold Header**\n\n*Italic text* and `code` snippets.",
                 title="Formatted Content",
-                slug="formatted"
+                slug="formatted",
             )
         ]
         result = MarkdownResult(success=True, pages=pages, total_pages=1)
@@ -426,7 +406,7 @@ class TestMetadataExtractorEdgeCases:
         # Header line is skipped, but content line formatting is preserved
         assert "Bold Header" not in preview  # Header is skipped
         assert "*Italic text* and `code` snippets." in preview  # Content line preserved
-        assert "#" not in preview   # Header marker not in preview
+        assert "#" not in preview  # Header marker not in preview
 
     def test_save_metadata_yaml_permission_error(self, extractor):
         """Test save_metadata_yaml handles permission errors."""
@@ -434,7 +414,7 @@ class TestMetadataExtractorEdgeCases:
             source_file="test.pdf",
             source_size_bytes=1024,
             processed_at="2025-01-15T10:30:00+00:00",
-            pdf_pages=5  # Required field
+            pdf_pages=5,  # Required field
         )
 
         # Try to write to a path that doesn't exist and can't be created
@@ -448,13 +428,7 @@ class TestMetadataExtractorEdgeCases:
         pdf_path = Path("version_test.pdf")
 
         # Create minimal PDFInfo since it's required
-        minimal_pdf_info = PDFInfo(
-            path=pdf_path,
-            pages=1,
-            has_text=False,
-            is_scanned=True,
-            has_images=False
-        )
+        minimal_pdf_info = PDFInfo(path=pdf_path, pages=1, has_text=False, is_scanned=True, has_images=False)
 
         with tempfile.NamedTemporaryFile(suffix=".pdf") as temp_file:
             pdf_path = Path(temp_file.name)
@@ -465,7 +439,7 @@ class TestMetadataExtractorEdgeCases:
             # Update PDFInfo to use the actual temp path
             minimal_pdf_info.path = pdf_path
 
-            with patch('vexy_pdf_werk.core.metadata_extractor.datetime') as mock_datetime:
+            with patch("vexy_pdf_werk.core.metadata_extractor.datetime") as mock_datetime:
                 mock_now = datetime(2025, 1, 15, 10, 30, 0, tzinfo=timezone.utc)
                 mock_datetime.now.return_value = mock_now
 
@@ -474,7 +448,7 @@ class TestMetadataExtractorEdgeCases:
                     pdf_info=minimal_pdf_info,
                     markdown_result=None,
                     formats_generated=[],
-                    processing_time=0.0
+                    processing_time=0.0,
                 )
 
             # Test basic functionality (version field not yet implemented)
@@ -503,18 +477,18 @@ class TestMetadataYAMLFormat:
             estimated_word_count=1500,
             first_page_preview="This is a preview of the first page...",
             formats_generated=["markdown", "epub", "yaml"],
-            processing_time_seconds=7.8
+            processing_time_seconds=7.8,
             # vexy_pdf_werk_version field not yet implemented
         )
 
-        with tempfile.NamedTemporaryFile(mode='w+', suffix=".yaml", delete=False) as temp_file:
+        with tempfile.NamedTemporaryFile(mode="w+", suffix=".yaml", delete=False) as temp_file:
             temp_path = Path(temp_file.name)
 
         try:
             extractor.save_metadata_yaml(metadata, temp_path)
 
             # Read and verify YAML content
-            content = temp_path.read_text(encoding='utf-8')
+            content = temp_path.read_text(encoding="utf-8")
 
             # Check nested structure created by _clean_metadata_dict
             assert "document:" in content

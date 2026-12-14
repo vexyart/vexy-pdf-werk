@@ -2,12 +2,12 @@
 
 All outputs go into one folder: `--output_dir`, or `./output/<stem>/` by default. `<stem>` is the input file name without `.pdf`. Existing files with the same names are overwritten.
 
-| Format key | File(s) |
-|---|---|
-| `pdfa` | `<stem>_enhanced.pdf` |
+| Format key | File(s)                                   |
+| ---------- | ----------------------------------------- |
+| `pdfa`     | `<stem>_enhanced.pdf`                     |
 | `markdown` | `<N>--<slug>.md` per page, or `<stem>.md` |
-| `epub` | `<stem>.epub` |
-| `yaml` | `metadata.yaml` |
+| `epub`     | `<stem>.epub`                             |
+| `yaml`     | `metadata.yaml`                           |
 
 ## Enhanced PDF (`pdfa`)
 
@@ -22,7 +22,7 @@ OCR runs when the document is classed as scanned, or when `force_ocr = true` in 
 ### The two paths
 
 1. **With OCR:** VPW runs `ocrmypdf` with `--output-type pdfa-2`, the OCR language, the optimisation level, `--deskew` and `--rotate-pages` (if enabled), and `--force-ocr` or `--skip-text`. It also passes the PDF's title and author if they are set. The result is PDF/A-2b with a searchable text layer. VPW then runs `qpdf --linearize --object-streams=generate` on it.
-2. **Without OCR:** VPW runs only `qpdf --linearize --object-streams=generate` on the original. The output is a linearised ("fast web view") copy with compressed object streams. It is **not** converted to PDF/A.
+1. **Without OCR:** VPW runs only `qpdf --linearize --object-streams=generate` on the original. The output is a linearised ("fast web view") copy with compressed object streams. It is **not** converted to PDF/A.
 
 If either tool fails, VPW prints `PDF enhancement failed:` with the tool's error message and continues with the other formats. The original PDF is never modified.
 
@@ -113,12 +113,12 @@ content:
     Abstract This is a sample document with two columns ﬁlled
 ```
 
-| Key | Source |
-|---|---|
-| `document.processed_at` | UTC time when the metadata was written, ISO 8601. |
-| `document.processing_time_seconds` | Time from the start of the pipeline to the metadata step. |
-| `pdf_info.*` | The `pikepdf` analysis described above. `title`, `author` and `creation_date` appear only when the PDF sets them. `creation_date` is the raw PDF date string. |
-| `processing.formats_generated` | Formats finished before this step. `yaml` is never listed. |
-| `processing.markdown_pages` | Number of Markdown pages, or `0` if Markdown was not made. |
-| `content.estimated_word_count` | Whitespace-separated words longer than one character, skipping words that start with `#` and `---`. `0` without Markdown. |
-| `content.first_page_preview` | Up to 200 characters from the first lines of the first page, skipping headings. Left out when there is no Markdown. |
+| Key                                | Source                                                                                                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `document.processed_at`            | UTC time when the metadata was written, ISO 8601.                                                                                                             |
+| `document.processing_time_seconds` | Time from the start of the pipeline to the metadata step.                                                                                                     |
+| `pdf_info.*`                       | The `pikepdf` analysis described above. `title`, `author` and `creation_date` appear only when the PDF sets them. `creation_date` is the raw PDF date string. |
+| `processing.formats_generated`     | Formats finished before this step. `yaml` is never listed.                                                                                                    |
+| `processing.markdown_pages`        | Number of Markdown pages, or `0` if Markdown was not made.                                                                                                    |
+| `content.estimated_word_count`     | Whitespace-separated words longer than one character, skipping words that start with `#` and `---`. `0` without Markdown.                                     |
+| `content.first_page_preview`       | Up to 200 characters from the first lines of the first page, skipping headings. Left out when there is no Markdown.                                           |

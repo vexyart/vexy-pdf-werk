@@ -20,9 +20,8 @@ from vexy_pdf_werk.core.metadata_extractor import MetadataExtractor
 from vexy_pdf_werk.config import VPWConfig, ConversionConfig
 
 
-
-
 import asyncio
+
 
 async def main():
     """Demonstrate basic PDF processing workflow."""
@@ -91,7 +90,7 @@ async def main():
                 page_file = output_dir / f"{i:03d}--{page.slug}.md"
                 page_file.write_text(
                     f"---\ntitle: {page.title}\npage: {page.page_number + 1}\nslug: {page.slug}\n---\n\n{page.content}",
-                    encoding='utf-8'
+                    encoding="utf-8",
                 )
                 print(f"   ✓ Saved: {page_file.name}")
         else:
@@ -100,13 +99,13 @@ async def main():
 
         # Step 4: Create ePub
         print("\n📚 Step 4: Creating ePub...")
-        epub_creator = EpubCreator(book_title=pdf_info.title or pdf_file.stem, author=pdf_info.author or "Unknown Author")
+        epub_creator = EpubCreator(
+            book_title=pdf_info.title or pdf_file.stem, author=pdf_info.author or "Unknown Author"
+        )
         epub_path = output_dir / f"{pdf_file.stem}.epub"
 
         epub_result = await epub_creator.create_epub(
-            markdown_result=markdown_result,
-            output_path=epub_path,
-            source_pdf_path=pdf_file
+            markdown_result=markdown_result, output_path=epub_path, source_pdf_path=pdf_file
         )
         epub_success = epub_result.success
 
@@ -132,7 +131,7 @@ async def main():
             pdf_info=pdf_info,
             markdown_result=markdown_result,
             formats_generated=formats_generated,
-            processing_time=0.0  # Would normally track actual time
+            processing_time=0.0,  # Would normally track actual time
         )
 
         # Save metadata to YAML

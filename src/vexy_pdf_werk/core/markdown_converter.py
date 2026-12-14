@@ -152,24 +152,17 @@ class BasicConverter(MarkdownConverter):
                 processing_time = time.time() - start_time
 
                 return MarkdownResult(
-                    success=True,
-                    pages=pages,
-                    total_pages=total_pages,
-                    processing_time=processing_time
+                    success=True, pages=pages, total_pages=total_pages, processing_time=processing_time
                 )
 
         except Exception as e:
             processing_time = time.time() - start_time
-            return MarkdownResult(
-                success=False,
-                pages=[],
-                error=str(e),
-                processing_time=processing_time
-            )
+            return MarkdownResult(success=False, pages=[], error=str(e), processing_time=processing_time)
 
     def _read_pdf_sync(self, pdf_path: Path) -> pypdf.PdfReader:
         """Synchronous PDF reading for use in thread executor."""
         import io
+
         with open(pdf_path, "rb") as f:
             pdf_data = f.read()
         return pypdf.PdfReader(io.BytesIO(pdf_data))
@@ -346,16 +339,10 @@ class MarkerConverter(MarkdownConverter):
             loop = asyncio.get_event_loop()
             with ThreadPoolExecutor() as executor:
                 # Create marker converter with model artifacts
-                marker_converter = self._PdfConverter(
-                    artifact_dict=self._create_model_dict()
-                )
+                marker_converter = self._PdfConverter(artifact_dict=self._create_model_dict())
 
                 # Convert PDF using marker
-                rendered = await loop.run_in_executor(
-                    executor,
-                    marker_converter,
-                    str(pdf_path)
-                )
+                rendered = await loop.run_in_executor(executor, marker_converter, str(pdf_path))
 
                 # Extract text and images from rendered output
                 text, _, images = self._text_from_rendered(rendered)
@@ -365,10 +352,7 @@ class MarkerConverter(MarkdownConverter):
                 processing_time = time.time() - start_time
 
                 return MarkdownResult(
-                    success=True,
-                    pages=pages,
-                    total_pages=len(pages),
-                    processing_time=processing_time
+                    success=True, pages=pages, total_pages=len(pages), processing_time=processing_time
                 )
 
         except Exception:
@@ -387,7 +371,7 @@ class MarkerConverter(MarkdownConverter):
         import re
 
         # Split on headers but preserve the headers
-        header_pattern = r'^(#{1,2}\s+.+)$'
+        header_pattern = r"^(#{1,2}\s+.+)$"
         sections = re.split(header_pattern, full_text, flags=re.MULTILINE)
 
         pages = []
@@ -405,12 +389,11 @@ class MarkerConverter(MarkdownConverter):
                     title = self._extract_page_title(current_page_content)
                     slug = generate_page_slug(current_page_content)
 
-                    pages.append(MarkdownPage(
-                        page_number=page_number,
-                        content=current_page_content.strip(),
-                        title=title,
-                        slug=slug
-                    ))
+                    pages.append(
+                        MarkdownPage(
+                            page_number=page_number, content=current_page_content.strip(), title=title, slug=slug
+                        )
+                    )
                     page_number += 1
 
                 # Start new page with this header
@@ -424,24 +407,16 @@ class MarkerConverter(MarkdownConverter):
             title = self._extract_page_title(current_page_content)
             slug = generate_page_slug(current_page_content)
 
-            pages.append(MarkdownPage(
-                page_number=page_number,
-                content=current_page_content.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(
+                MarkdownPage(page_number=page_number, content=current_page_content.strip(), title=title, slug=slug)
+            )
 
         # If no logical sections found, treat as single page
         if not pages:
             title = self._extract_page_title(full_text)
             slug = generate_page_slug(full_text)
 
-            pages.append(MarkdownPage(
-                page_number=0,
-                content=full_text.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(MarkdownPage(page_number=0, content=full_text.strip(), title=title, slug=slug))
 
         return pages
 
@@ -456,6 +431,7 @@ class MarkItDownConverter(MarkdownConverter):
         super().__init__(config)
         try:
             from markitdown import MarkItDown
+
             self._MarkItDown = MarkItDown
             self._available = True
         except ImportError:
@@ -478,11 +454,7 @@ class MarkItDownConverter(MarkdownConverter):
                 md_converter = self._MarkItDown()
 
                 # Convert PDF using markitdown
-                result = await loop.run_in_executor(
-                    executor,
-                    md_converter.convert,
-                    str(pdf_path)
-                )
+                result = await loop.run_in_executor(executor, md_converter.convert, str(pdf_path))
 
                 # Extract text content from markitdown result
                 full_text = result.text_content
@@ -492,10 +464,7 @@ class MarkItDownConverter(MarkdownConverter):
                 processing_time = time.time() - start_time
 
                 return MarkdownResult(
-                    success=True,
-                    pages=pages,
-                    total_pages=len(pages),
-                    processing_time=processing_time
+                    success=True, pages=pages, total_pages=len(pages), processing_time=processing_time
                 )
 
         except Exception:
@@ -514,7 +483,7 @@ class MarkItDownConverter(MarkdownConverter):
         import re
 
         # Split on headers but preserve the headers
-        header_pattern = r'^(#{1,3}\s+.+)$'
+        header_pattern = r"^(#{1,3}\s+.+)$"
         sections = re.split(header_pattern, full_text, flags=re.MULTILINE)
 
         pages = []
@@ -532,12 +501,11 @@ class MarkItDownConverter(MarkdownConverter):
                     title = self._extract_page_title(current_page_content)
                     slug = generate_page_slug(current_page_content)
 
-                    pages.append(MarkdownPage(
-                        page_number=page_number,
-                        content=current_page_content.strip(),
-                        title=title,
-                        slug=slug
-                    ))
+                    pages.append(
+                        MarkdownPage(
+                            page_number=page_number, content=current_page_content.strip(), title=title, slug=slug
+                        )
+                    )
                     page_number += 1
 
                 # Start new page with this header
@@ -551,24 +519,16 @@ class MarkItDownConverter(MarkdownConverter):
             title = self._extract_page_title(current_page_content)
             slug = generate_page_slug(current_page_content)
 
-            pages.append(MarkdownPage(
-                page_number=page_number,
-                content=current_page_content.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(
+                MarkdownPage(page_number=page_number, content=current_page_content.strip(), title=title, slug=slug)
+            )
 
         # If no logical sections found, treat as single page
         if not pages:
             title = self._extract_page_title(full_text)
             slug = generate_page_slug(full_text)
 
-            pages.append(MarkdownPage(
-                page_number=0,
-                content=full_text.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(MarkdownPage(page_number=0, content=full_text.strip(), title=title, slug=slug))
 
         return pages
 
@@ -583,6 +543,7 @@ class DoclingConverter(MarkdownConverter):
         super().__init__(config)
         try:
             from docling.document_converter import DocumentConverter
+
             self._DocumentConverter = DocumentConverter
             self._available = True
         except ImportError:
@@ -605,11 +566,7 @@ class DoclingConverter(MarkdownConverter):
                 docling_converter = self._DocumentConverter()
 
                 # Convert PDF using docling
-                result = await loop.run_in_executor(
-                    executor,
-                    docling_converter.convert,
-                    str(pdf_path)
-                )
+                result = await loop.run_in_executor(executor, docling_converter.convert, str(pdf_path))
 
                 # Extract markdown content from docling result
                 full_text = result.document.export_to_markdown()
@@ -619,10 +576,7 @@ class DoclingConverter(MarkdownConverter):
                 processing_time = time.time() - start_time
 
                 return MarkdownResult(
-                    success=True,
-                    pages=pages,
-                    total_pages=len(pages),
-                    processing_time=processing_time
+                    success=True, pages=pages, total_pages=len(pages), processing_time=processing_time
                 )
 
         except Exception:
@@ -641,7 +595,7 @@ class DoclingConverter(MarkdownConverter):
         import re
 
         # Split on headers but preserve the headers
-        header_pattern = r'^(#{1,3}\s+.+)$'
+        header_pattern = r"^(#{1,3}\s+.+)$"
         sections = re.split(header_pattern, full_text, flags=re.MULTILINE)
 
         pages = []
@@ -659,12 +613,11 @@ class DoclingConverter(MarkdownConverter):
                     title = self._extract_page_title(current_page_content)
                     slug = generate_page_slug(current_page_content)
 
-                    pages.append(MarkdownPage(
-                        page_number=page_number,
-                        content=current_page_content.strip(),
-                        title=title,
-                        slug=slug
-                    ))
+                    pages.append(
+                        MarkdownPage(
+                            page_number=page_number, content=current_page_content.strip(), title=title, slug=slug
+                        )
+                    )
                     page_number += 1
 
                 # Start new page with this header
@@ -678,24 +631,16 @@ class DoclingConverter(MarkdownConverter):
             title = self._extract_page_title(current_page_content)
             slug = generate_page_slug(current_page_content)
 
-            pages.append(MarkdownPage(
-                page_number=page_number,
-                content=current_page_content.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(
+                MarkdownPage(page_number=page_number, content=current_page_content.strip(), title=title, slug=slug)
+            )
 
         # If no logical sections found, treat as single page
         if not pages:
             title = self._extract_page_title(full_text)
             slug = generate_page_slug(full_text)
 
-            pages.append(MarkdownPage(
-                page_number=0,
-                content=full_text.strip(),
-                title=title,
-                slug=slug
-            ))
+            pages.append(MarkdownPage(page_number=0, content=full_text.strip(), title=title, slug=slug))
 
         return pages
 

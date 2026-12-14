@@ -16,6 +16,7 @@ from vexy_pdf_werk.core.markdown_converter import MarkdownPage, MarkdownResult
 @dataclass
 class EpubCreationResult:
     """Result of ePub creation."""
+
     success: bool
     output_path: Path | None = None
     error: str | None = None
@@ -37,10 +38,7 @@ class EpubCreator:
         self.author = author or "VPW User"
 
     async def create_epub(
-        self,
-        markdown_result: MarkdownResult,
-        output_path: Path,
-        source_pdf_path: Path | None = None
+        self, markdown_result: MarkdownResult, output_path: Path, source_pdf_path: Path | None = None
     ) -> EpubCreationResult:
         """
         Create an ePub file from markdown content.
@@ -58,9 +56,7 @@ class EpubCreator:
         if not markdown_result.success or not markdown_result.pages:
             processing_time = time.time() - start_time
             return EpubCreationResult(
-                success=False,
-                error="No valid markdown content to convert to ePub",
-                processing_time=processing_time
+                success=False, error="No valid markdown content to convert to ePub", processing_time=processing_time
             )
 
         try:
@@ -74,8 +70,8 @@ class EpubCreator:
                     "total_pages": len(markdown_result.pages),
                     "total_content_chars": total_content_chars,
                     "source_pdf": str(source_pdf_path) if source_pdf_path else None,
-                    "process_stage": "epub_start"
-                }
+                    "process_stage": "epub_start",
+                },
             )
 
             # Create ePub book
@@ -85,12 +81,12 @@ class EpubCreator:
             book_title = self._determine_book_title(markdown_result, source_pdf_path)
             book.set_identifier(str(uuid.uuid4()))
             book.set_title(book_title)
-            book.set_language('en')
+            book.set_language("en")
             book.add_author(self.author)
 
             # Create chapters from markdown pages
             chapters = []
-            spine = ['nav']  # Start with navigation
+            spine = ["nav"]  # Start with navigation
 
             for page in markdown_result.pages:
                 logger.debug(
@@ -101,8 +97,8 @@ class EpubCreator:
                         "page_slug": page.slug,
                         "content_chars": len(page.content),
                         "content_preview": page.content[:100] if page.content else "",
-                        "process_stage": "epub_chapter_creation"
-                    }
+                        "process_stage": "epub_chapter_creation",
+                    },
                 )
                 chapter = self._create_chapter_from_page(page)
                 book.add_item(chapter)
@@ -111,10 +107,7 @@ class EpubCreator:
 
             logger.debug(
                 "ePub chapters created successfully",
-                extra={
-                    "total_chapters": len(chapters),
-                    "process_stage": "epub_chapters_complete"
-                }
+                extra={"total_chapters": len(chapters), "process_stage": "epub_chapters_complete"},
             )
 
             # Define Table of Contents
@@ -144,8 +137,8 @@ class EpubCreator:
                     "total_chapters": len(chapters),
                     "total_pages": len(markdown_result.pages),
                     "book_title": book_title,
-                    "process_stage": "epub_success"
-                }
+                    "process_stage": "epub_success",
+                },
             )
             processing_time = time.time() - start_time
 
@@ -157,15 +150,11 @@ class EpubCreator:
                     "processing_time_seconds": round(processing_time, 2),
                     "total_chapters": len(chapters),
                     "total_pages": len(markdown_result.pages),
-                    "process_stage": "epub_timing"
-                }
+                    "process_stage": "epub_timing",
+                },
             )
 
-            return EpubCreationResult(
-                success=True,
-                output_path=output_path,
-                processing_time=processing_time
-            )
+            return EpubCreationResult(success=True, output_path=output_path, processing_time=processing_time)
 
         except Exception as e:
             error_msg = f"ePub creation failed: {e}"
@@ -177,21 +166,13 @@ class EpubCreator:
                     "source_pdf": str(source_pdf_path) if source_pdf_path else None,
                     "error_message": str(e),
                     "error_type": type(e).__name__,
-                    "process_stage": "epub_error"
-                }
+                    "process_stage": "epub_error",
+                },
             )
             processing_time = time.time() - start_time
-            return EpubCreationResult(
-                success=False,
-                error=error_msg,
-                processing_time=processing_time
-            )
+            return EpubCreationResult(success=False, error=error_msg, processing_time=processing_time)
 
-    def _determine_book_title(
-        self,
-        markdown_result: MarkdownResult,
-        source_pdf_path: Path | None
-    ) -> str:
+    def _determine_book_title(self, markdown_result: MarkdownResult, source_pdf_path: Path | None) -> str:
         """Determine the best title for the book."""
         # Try to use first page title if available
         if markdown_result.pages and markdown_result.pages[0].title:
@@ -203,7 +184,7 @@ class EpubCreator:
 
         # Use source filename as fallback
         if source_pdf_path:
-            return source_pdf_path.stem.replace('_', ' ').replace('-', ' ').title()
+            return source_pdf_path.stem.replace("_", " ").replace("-", " ").title()
 
         return "Converted PDF Document"
 
@@ -230,26 +211,22 @@ class EpubCreator:
                 "page_number": page.page_number + 1,
                 "html_content_chars": len(html_content),
                 "chapter_filename": chapter_filename,
-                "process_stage": "epub_html_conversion"
-            }
+                "process_stage": "epub_html_conversion",
+            },
         )
 
         # Create chapter
-        chapter = epub.EpubHtml(
-            title=page.title or f"Page {page.page_number}",
-            file_name=chapter_filename,
-            lang='en'
-        )
+        chapter = epub.EpubHtml(title=page.title or f"Page {page.page_number}", file_name=chapter_filename, lang="en")
 
-        chapter.content = html_content.encode('utf-8')
+        chapter.content = html_content.encode("utf-8")
         logger.debug(
             "ePub chapter content finalized",
             extra={
                 "page_number": page.page_number + 1,
                 "chapter_title": chapter.title,
                 "content_bytes": len(chapter.content) if chapter.content else 0,
-                "process_stage": "epub_chapter_finalized"
-            }
+                "process_stage": "epub_chapter_finalized",
+            },
         )
         return chapter
 
@@ -272,32 +249,32 @@ class EpubCreator:
         html_content = markdown_content
 
         # Convert headers
-        html_content = html_content.replace('# ', '<h1>').replace('\n# ', '\n<h1>')
-        html_content = html_content.replace('## ', '<h2>').replace('\n## ', '\n<h2>')
-        html_content = html_content.replace('### ', '<h3>').replace('\n### ', '\n<h3>')
+        html_content = html_content.replace("# ", "<h1>").replace("\n# ", "\n<h1>")
+        html_content = html_content.replace("## ", "<h2>").replace("\n## ", "\n<h2>")
+        html_content = html_content.replace("### ", "<h3>").replace("\n### ", "\n<h3>")
 
         # Close header tags (simple approach)
-        lines = html_content.split('\n')
+        lines = html_content.split("\n")
         processed_lines = []
 
         for line in lines:
-            if line.startswith('<h1>'):
-                processed_lines.append(line + '</h1>')
-            elif line.startswith('<h2>'):
-                processed_lines.append(line + '</h2>')
-            elif line.startswith('<h3>'):
-                processed_lines.append(line + '</h3>')
+            if line.startswith("<h1>"):
+                processed_lines.append(line + "</h1>")
+            elif line.startswith("<h2>"):
+                processed_lines.append(line + "</h2>")
+            elif line.startswith("<h3>"):
+                processed_lines.append(line + "</h3>")
             elif line.strip():
                 # Regular paragraph
-                processed_lines.append(f'<p>{line}</p>')
+                processed_lines.append(f"<p>{line}</p>")
             else:
                 # Empty line
-                processed_lines.append('<br/>')
+                processed_lines.append("<br/>")
 
-        html_body = '\n'.join(processed_lines)
+        html_body = "\n".join(processed_lines)
 
         # Create complete HTML document
-        return f'''<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+        return f"""<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <title>{title or "Chapter"}</title>
@@ -306,8 +283,7 @@ class EpubCreator:
 <body>
 {html_body}
 </body>
-</html>'''
-
+</html>"""
 
 
 def create_epub_from_markdown(
@@ -315,7 +291,7 @@ def create_epub_from_markdown(
     output_path: Path,
     book_title: str | None = None,
     author: str | None = None,
-    source_pdf_path: Path | None = None
+    source_pdf_path: Path | None = None,
 ) -> EpubCreationResult:
     """
     Convenience function to create ePub from markdown result.

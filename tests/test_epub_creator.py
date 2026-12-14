@@ -16,20 +16,14 @@ class TestEpubCreationResult:
 
     def test_creation_result_success(self):
         """Test successful creation result."""
-        result = EpubCreationResult(
-            success=True,
-            output_path=Path("test.epub")
-        )
+        result = EpubCreationResult(success=True, output_path=Path("test.epub"))
         assert result.success is True
         assert result.output_path == Path("test.epub")
         assert result.error is None
 
     def test_creation_result_failure(self):
         """Test failed creation result."""
-        result = EpubCreationResult(
-            success=False,
-            error="Creation failed"
-        )
+        result = EpubCreationResult(success=False, error="Creation failed")
         assert result.success is False
         assert result.output_path is None
         assert result.error == "Creation failed"
@@ -51,33 +45,25 @@ class TestEpubCreator:
                 page_number=0,
                 content="# Chapter 1\n\nThis is the first chapter content.",
                 title="Chapter 1",
-                slug="chapter-1"
+                slug="chapter-1",
             ),
             MarkdownPage(
                 page_number=1,
                 content="# Chapter 2\n\nThis is the second chapter content.",
                 title="Chapter 2",
-                slug="chapter-2"
-            )
+                slug="chapter-2",
+            ),
         ]
 
     @pytest.fixture
     def successful_markdown_result(self, sample_markdown_pages):
         """Create successful markdown result for testing."""
-        return MarkdownResult(
-            success=True,
-            pages=sample_markdown_pages,
-            total_pages=2
-        )
+        return MarkdownResult(success=True, pages=sample_markdown_pages, total_pages=2)
 
     @pytest.fixture
     def failed_markdown_result(self):
         """Create failed markdown result for testing."""
-        return MarkdownResult(
-            success=False,
-            pages=[],
-            error="Markdown conversion failed"
-        )
+        return MarkdownResult(success=False, pages=[], error="Markdown conversion failed")
 
     @pytest.fixture
     def temp_output_path(self):
@@ -121,7 +107,7 @@ class TestEpubCreator:
     @pytest.mark.asyncio
     async def test_create_epub_success(self, creator, successful_markdown_result, temp_output_path):
         """Test successful ePub creation."""
-        with patch('vexy_pdf_werk.core.epub_creator.epub') as mock_epub:
+        with patch("vexy_pdf_werk.core.epub_creator.epub") as mock_epub:
             # Mock the epub library
             mock_book = MagicMock()
             mock_epub.EpubBook.return_value = mock_book
@@ -138,7 +124,7 @@ class TestEpubCreator:
             # Verify book metadata was set (first page title takes precedence)
             mock_book.set_title.assert_called_once_with("Chapter 1")
             mock_book.add_author.assert_called_once_with("Test Author")
-            mock_book.set_language.assert_called_once_with('en')
+            mock_book.set_language.assert_called_once_with("en")
 
             # Verify chapters were created
             assert mock_book.add_item.call_count >= 2  # At least for the 2 pages
@@ -149,7 +135,7 @@ class TestEpubCreator:
     @pytest.mark.asyncio
     async def test_create_epub_with_exception(self, creator, successful_markdown_result, temp_output_path):
         """Test ePub creation handles exceptions gracefully."""
-        with patch('vexy_pdf_werk.core.epub_creator.epub') as mock_epub:
+        with patch("vexy_pdf_werk.core.epub_creator.epub") as mock_epub:
             mock_epub.EpubBook.side_effect = Exception("ePub library error")
 
             result = await creator.create_epub(successful_markdown_result, temp_output_path)
@@ -189,7 +175,7 @@ class TestEpubCreator:
         """Test chapter creation from markdown page."""
         page = sample_markdown_pages[0]
 
-        with patch('vexy_pdf_werk.core.epub_creator.epub') as mock_epub:
+        with patch("vexy_pdf_werk.core.epub_creator.epub") as mock_epub:
             mock_chapter = MagicMock()
             mock_epub.EpubHtml.return_value = mock_chapter
 
@@ -197,9 +183,7 @@ class TestEpubCreator:
 
             # Verify EpubHtml was called with correct parameters
             mock_epub.EpubHtml.assert_called_once_with(
-                title="Chapter 1",
-                file_name="page_000_chapter-1.xhtml",
-                lang='en'
+                title="Chapter 1", file_name="page_000_chapter-1.xhtml", lang="en"
             )
 
             # Verify content was set
@@ -207,25 +191,16 @@ class TestEpubCreator:
 
     def test_create_chapter_without_slug(self, creator):
         """Test chapter creation from page without slug."""
-        page = MarkdownPage(
-            page_number=5,
-            content="Some content",
-            title="Page Title",
-            slug=None
-        )
+        page = MarkdownPage(page_number=5, content="Some content", title="Page Title", slug=None)
 
-        with patch('vexy_pdf_werk.core.epub_creator.epub') as mock_epub:
+        with patch("vexy_pdf_werk.core.epub_creator.epub") as mock_epub:
             mock_chapter = MagicMock()
             mock_epub.EpubHtml.return_value = mock_chapter
 
             creator._create_chapter_from_page(page)
 
             # Verify filename without slug
-            mock_epub.EpubHtml.assert_called_once_with(
-                title="Page Title",
-                file_name="page_005.xhtml",
-                lang='en'
-            )
+            mock_epub.EpubHtml.assert_called_once_with(title="Page Title", file_name="page_005.xhtml", lang="en")
 
     def test_markdown_to_html_basic(self, creator):
         """Test basic markdown to HTML conversion."""
@@ -261,21 +236,15 @@ class TestConvenienceFunction:
     @pytest.fixture
     def successful_markdown_result(self):
         """Create successful markdown result for testing."""
-        pages = [
-            MarkdownPage(
-                page_number=0,
-                content="Test content",
-                title="Test Page",
-                slug="test-page"
-            )
-        ]
+        pages = [MarkdownPage(page_number=0, content="Test content", title="Test Page", slug="test-page")]
         return MarkdownResult(success=True, pages=pages, total_pages=1)
 
     def test_create_epub_from_markdown_convenience(self, successful_markdown_result):
         """Test convenience function for ePub creation."""
-        with patch('vexy_pdf_werk.core.epub_creator.EpubCreator') as mock_creator_class, \
-             patch('asyncio.run') as mock_run:
-
+        with (
+            patch("vexy_pdf_werk.core.epub_creator.EpubCreator") as mock_creator_class,
+            patch("asyncio.run") as mock_run,
+        ):
             mock_creator = MagicMock()
             mock_creator_class.return_value = mock_creator
             mock_result = EpubCreationResult(success=True, output_path=Path("test.epub"))
@@ -283,10 +252,7 @@ class TestConvenienceFunction:
 
             output_path = Path("output.epub")
             result = create_epub_from_markdown(
-                successful_markdown_result,
-                output_path,
-                book_title="Test Book",
-                author="Test Author"
+                successful_markdown_result, output_path, book_title="Test Book", author="Test Author"
             )
 
             # Verify creator was initialized with correct parameters
@@ -299,9 +265,7 @@ class TestConvenienceFunction:
 
     def test_create_epub_from_markdown_minimal_args(self, successful_markdown_result):
         """Test convenience function with minimal arguments."""
-        with patch('vexy_pdf_werk.core.epub_creator.EpubCreator') as mock_creator_class, \
-             patch('asyncio.run'):
-
+        with patch("vexy_pdf_werk.core.epub_creator.EpubCreator") as mock_creator_class, patch("asyncio.run"):
             output_path = Path("output.epub")
             create_epub_from_markdown(successful_markdown_result, output_path)
 
@@ -321,38 +285,31 @@ class TestEpubCreatorIntegration:
                 page_number=0,
                 content="# Introduction\n\nThis document covers the basics of PDF processing.",
                 title="Introduction",
-                slug="introduction"
+                slug="introduction",
             ),
             MarkdownPage(
                 page_number=1,
                 content="## Chapter 1: Getting Started\n\nFirst, install the required dependencies.",
                 title="Chapter 1: Getting Started",
-                slug="getting-started"
+                slug="getting-started",
             ),
             MarkdownPage(
                 page_number=2,
                 content="## Conclusion\n\nThis concludes our guide to PDF processing.",
                 title="Conclusion",
-                slug="conclusion"
-            )
+                slug="conclusion",
+            ),
         ]
 
-        markdown_result = MarkdownResult(
-            success=True,
-            pages=pages,
-            total_pages=3
-        )
+        markdown_result = MarkdownResult(success=True, pages=pages, total_pages=3)
 
-        creator = EpubCreator(
-            book_title="PDF Processing Guide",
-            author="Vexy Art"
-        )
+        creator = EpubCreator(book_title="PDF Processing Guide", author="Vexy Art")
 
         with tempfile.NamedTemporaryFile(suffix=".epub", delete=False) as temp_file:
             temp_path = Path(temp_file.name)
 
         try:
-            with patch('vexy_pdf_werk.core.epub_creator.epub') as mock_epub:
+            with patch("vexy_pdf_werk.core.epub_creator.epub") as mock_epub:
                 # Mock the entire epub library
                 mock_book = MagicMock()
                 mock_epub.EpubBook.return_value = mock_book
@@ -360,11 +317,7 @@ class TestEpubCreatorIntegration:
                 mock_epub.EpubNcx.return_value = MagicMock()
                 mock_epub.EpubNav.return_value = MagicMock()
 
-                result = await creator.create_epub(
-                    markdown_result,
-                    temp_path,
-                    source_pdf_path=Path("guide.pdf")
-                )
+                result = await creator.create_epub(markdown_result, temp_path, source_pdf_path=Path("guide.pdf"))
 
                 assert result.success is True
                 assert result.output_path == temp_path

@@ -10,10 +10,9 @@ pdf_info:
   has_images: true
 processing:
   formats_generated:
-  - markdown
-  - epub
+    - markdown
+    - epub
   markdown_pages: 3
 content:
   estimated_word_count: 934
-  first_page_preview: DrylabNewsfor investors & friends · May 2 017 Welcome to our
-    first newsletter of 2017! It's been a while since the last one, and a lot has
+  first_page_preview: DrylabNewsfor investors & friends · May 2 017 Welcome to our first newsletter of 2017! It's been a while since the last one, and a lot has

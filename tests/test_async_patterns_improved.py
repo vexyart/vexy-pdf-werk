@@ -25,15 +25,14 @@ class TestImprovedAsyncPatterns:
         mock_reader = Mock()
         mock_reader.pages = [mock_page]
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader), \
-             patch('vexy_pdf_werk.core.markdown_converter.validate_pdf_file'):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+            patch("vexy_pdf_werk.core.markdown_converter.validate_pdf_file"),
+        ):
             # Use helper for consistent async result testing
             result = await async_test_helper.assert_async_result(
-                converter.convert_pdf(sample_pdf_path),
-                expected_success=True,
-                expected_pages_count=1
+                converter.convert_pdf(sample_pdf_path), expected_success=True, expected_pages_count=1
             )
 
             assert result.pages[0].content == "Test content"
@@ -50,7 +49,7 @@ class TestImprovedAsyncPatterns:
                 success=True,
                 pages=[MarkdownPage(0, "Slow content", "Title", "slug")],
                 total_pages=1,
-                processing_time=0.1
+                processing_time=0.1,
             )
 
         # Replace the actual method with our slow version
@@ -58,10 +57,7 @@ class TestImprovedAsyncPatterns:
         converter.convert_pdf = slow_convert
 
         # Test with timeout
-        result = await async_test_helper.run_with_timeout(
-            converter.convert_pdf(sample_pdf_path),
-            timeout=1.0
-        )
+        result = await async_test_helper.run_with_timeout(converter.convert_pdf(sample_pdf_path), timeout=1.0)
 
         assert result.success is True
         assert result.pages[0].content == "Slow content"
@@ -117,21 +113,19 @@ class TestImprovedAsyncPatterns:
         mock_pages = []
         for i in range(3):
             mock_page = Mock()
-            mock_page.extract_text.return_value = f"Content for page {i+1}"
+            mock_page.extract_text.return_value = f"Content for page {i + 1}"
             mock_pages.append(mock_page)
 
         mock_reader = Mock()
         mock_reader.pages = mock_pages
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader), \
-             patch('vexy_pdf_werk.core.markdown_converter.validate_pdf_file'):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+            patch("vexy_pdf_werk.core.markdown_converter.validate_pdf_file"),
+        ):
             # Create tasks for async execution
-            tasks = [
-                converter.convert_pdf(Path(f"/fake/file{i}.pdf"))
-                for i in range(3)
-            ]
+            tasks = [converter.convert_pdf(Path(f"/fake/file{i}.pdf")) for i in range(3)]
 
             # Wait for all operations to complete
             results = await asyncio.gather(*tasks, return_exceptions=True)
@@ -141,7 +135,7 @@ class TestImprovedAsyncPatterns:
             assert isinstance(result, MarkdownResult)
             assert result.success is True
             assert len(result.pages) == 1
-            assert f"Content for page {i+1}" in result.pages[0].content
+            assert f"Content for page {i + 1}" in result.pages[0].content
 
     @pytest.mark.asyncio
     async def test_async_file_operations_mock(self, async_file_operations):
@@ -177,11 +171,11 @@ class TestImprovedAsyncPatterns:
             (FileNotFoundError, "File not found"),
             (PermissionError, "Permission denied"),
             (ValueError, "Invalid value"),
-            (Exception, "Generic error")
+            (Exception, "Generic error"),
         ]
 
         for exception_type, error_message in exceptions_to_test:
-            with patch('builtins.open', side_effect=exception_type(error_message)):
+            with patch("builtins.open", side_effect=exception_type(error_message)):
                 result = await converter.convert_pdf(sample_pdf_path)
 
                 assert result.success is False
@@ -200,7 +194,7 @@ class TestImprovedAsyncPatterns:
                 success=True,
                 pages=[MarkdownPage(0, f"Content from {file_path.name}", "Title", "slug")],
                 total_pages=1,
-                processing_time=0.01
+                processing_time=0.01,
             )
 
         # Run concurrent operations
@@ -210,9 +204,7 @@ class TestImprovedAsyncPatterns:
         converter.convert_pdf = mock_convert
 
         # Execute concurrently
-        results = await asyncio.gather(*[
-            converter.convert_pdf(path) for path in file_paths
-        ])
+        results = await asyncio.gather(*[converter.convert_pdf(path) for path in file_paths])
 
         # Verify all results
         assert len(results) == 5

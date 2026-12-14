@@ -22,6 +22,7 @@ PREVIEW_TRUNCATE_SUFFIX_LENGTH = 3  # for "..."
 @dataclass
 class DocumentMetadata:
     """Complete metadata for a processed document."""
+
     # Source information
     source_file: str
     source_size_bytes: int
@@ -64,7 +65,7 @@ class MetadataExtractor:
         pdf_info: PDFInfo,
         markdown_result: MarkdownResult | None = None,
         formats_generated: list[str] | None = None,
-        processing_time: float = 0.0
+        processing_time: float = 0.0,
     ) -> DocumentMetadata:
         """
         Extract comprehensive metadata from processed document.
@@ -87,8 +88,8 @@ class MetadataExtractor:
                 "has_markdown_result": markdown_result is not None and markdown_result.success,
                 "formats_generated": formats_generated or [],
                 "processing_time": round(processing_time, 2),
-                "process_stage": "metadata_start"
-            }
+                "process_stage": "metadata_start",
+            },
         )
 
         # Get file size
@@ -107,7 +108,6 @@ class MetadataExtractor:
             source_file=pdf_path.name,
             source_size_bytes=file_size,
             processed_at=datetime.now(timezone.utc).isoformat(),
-
             # PDF metadata
             pdf_pages=pdf_info.pages,
             pdf_title=pdf_info.title,
@@ -116,15 +116,13 @@ class MetadataExtractor:
             pdf_has_text=pdf_info.has_text,
             pdf_is_scanned=pdf_info.is_scanned,
             pdf_has_images=pdf_info.has_images,
-
             # Processing information
             formats_generated=formats_generated or [],
             markdown_pages=len(markdown_result.pages) if markdown_result else 0,
             processing_time_seconds=round(processing_time, 2),
-
             # Content summary
             estimated_word_count=word_count,
-            first_page_preview=first_page_preview
+            first_page_preview=first_page_preview,
         )
 
         logger.debug(
@@ -137,8 +135,8 @@ class MetadataExtractor:
                 "formats_generated": formats_generated or [],
                 "has_preview": first_page_preview is not None,
                 "preview_length": len(first_page_preview) if first_page_preview else 0,
-                "process_stage": "metadata_complete"
-            }
+                "process_stage": "metadata_complete",
+            },
         )
         return metadata
 
@@ -159,14 +157,8 @@ class MetadataExtractor:
             output_path.parent.mkdir(parents=True, exist_ok=True)
 
             # Write YAML file
-            with open(output_path, 'w', encoding='utf-8') as f:
-                yaml.dump(
-                    metadata_dict,
-                    f,
-                    default_flow_style=False,
-                    allow_unicode=True,
-                    sort_keys=False
-                )
+            with open(output_path, "w", encoding="utf-8") as f:
+                yaml.dump(metadata_dict, f, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
             # Get file size for logging context
             yaml_file_size = output_path.stat().st_size
@@ -179,8 +171,8 @@ class MetadataExtractor:
                     "source_file": metadata.source_file,
                     "estimated_word_count": metadata.estimated_word_count,
                     "formats_generated": metadata.formats_generated,
-                    "process_stage": "metadata_yaml_success"
-                }
+                    "process_stage": "metadata_yaml_success",
+                },
             )
 
         except Exception as e:
@@ -191,8 +183,8 @@ class MetadataExtractor:
                     "source_file": metadata.source_file,
                     "error_message": str(e),
                     "error_type": type(e).__name__,
-                    "process_stage": "metadata_yaml_error"
-                }
+                    "process_stage": "metadata_yaml_error",
+                },
             )
             raise
 
@@ -214,8 +206,7 @@ class MetadataExtractor:
                 words = [word.strip() for word in page.content.split() if word.strip()]
                 # Filter out markdown formatting and very short "words"
                 meaningful_words = [
-                    word for word in words
-                    if len(word) > 1 and not word.startswith('#') and word != '---'
+                    word for word in words if len(word) > 1 and not word.startswith("#") and word != "---"
                 ]
                 total_words += len(meaningful_words)
 
@@ -239,7 +230,7 @@ class MetadataExtractor:
             return None
 
         # Get first few lines of content
-        lines = [line.strip() for line in first_page.content.split('\n') if line.strip()]
+        lines = [line.strip() for line in first_page.content.split("\n") if line.strip()]
 
         if not lines:
             return None
@@ -253,7 +244,7 @@ class MetadataExtractor:
                 break
 
             # Skip markdown headers and formatting
-            if line.startswith('#') or line == '---':
+            if line.startswith("#") or line == "---":
                 continue
 
             preview_lines.append(line)
@@ -265,11 +256,11 @@ class MetadataExtractor:
         if not preview_lines:
             return None
 
-        preview = ' '.join(preview_lines)
+        preview = " ".join(preview_lines)
 
         # Truncate if still too long
         if len(preview) > MAX_PREVIEW_LENGTH:
-            preview = preview[:MAX_PREVIEW_LENGTH - PREVIEW_TRUNCATE_SUFFIX_LENGTH] + "..."
+            preview = preview[: MAX_PREVIEW_LENGTH - PREVIEW_TRUNCATE_SUFFIX_LENGTH] + "..."
 
         return preview
 
@@ -286,38 +277,38 @@ class MetadataExtractor:
         cleaned = {}
 
         # Organize into logical sections
-        cleaned['document'] = {
-            'source_file': metadata_dict['source_file'],
-            'source_size_bytes': metadata_dict['source_size_bytes'],
-            'processed_at': metadata_dict['processed_at'],
-            'processing_time_seconds': metadata_dict['processing_time_seconds'],
+        cleaned["document"] = {
+            "source_file": metadata_dict["source_file"],
+            "source_size_bytes": metadata_dict["source_size_bytes"],
+            "processed_at": metadata_dict["processed_at"],
+            "processing_time_seconds": metadata_dict["processing_time_seconds"],
         }
 
-        cleaned['pdf_info'] = {
-            'pages': metadata_dict['pdf_pages'],
-            'has_text': metadata_dict['pdf_has_text'],
-            'is_scanned': metadata_dict['pdf_is_scanned'],
-            'has_images': metadata_dict['pdf_has_images'],
+        cleaned["pdf_info"] = {
+            "pages": metadata_dict["pdf_pages"],
+            "has_text": metadata_dict["pdf_has_text"],
+            "is_scanned": metadata_dict["pdf_is_scanned"],
+            "has_images": metadata_dict["pdf_has_images"],
         }
 
         # Add optional PDF metadata if present
-        if metadata_dict.get('pdf_title'):
-            cleaned['pdf_info']['title'] = metadata_dict['pdf_title']
-        if metadata_dict.get('pdf_author'):
-            cleaned['pdf_info']['author'] = metadata_dict['pdf_author']
-        if metadata_dict.get('pdf_creation_date'):
-            cleaned['pdf_info']['creation_date'] = metadata_dict['pdf_creation_date']
+        if metadata_dict.get("pdf_title"):
+            cleaned["pdf_info"]["title"] = metadata_dict["pdf_title"]
+        if metadata_dict.get("pdf_author"):
+            cleaned["pdf_info"]["author"] = metadata_dict["pdf_author"]
+        if metadata_dict.get("pdf_creation_date"):
+            cleaned["pdf_info"]["creation_date"] = metadata_dict["pdf_creation_date"]
 
-        cleaned['processing'] = {
-            'formats_generated': metadata_dict['formats_generated'],
-            'markdown_pages': metadata_dict['markdown_pages'],
+        cleaned["processing"] = {
+            "formats_generated": metadata_dict["formats_generated"],
+            "markdown_pages": metadata_dict["markdown_pages"],
         }
 
-        cleaned['content'] = {
-            'estimated_word_count': metadata_dict['estimated_word_count'],
+        cleaned["content"] = {
+            "estimated_word_count": metadata_dict["estimated_word_count"],
         }
 
-        if metadata_dict.get('first_page_preview'):
-            cleaned['content']['first_page_preview'] = metadata_dict['first_page_preview']
+        if metadata_dict.get("first_page_preview"):
+            cleaned["content"]["first_page_preview"] = metadata_dict["first_page_preview"]
 
         return cleaned

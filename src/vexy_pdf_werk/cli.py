@@ -86,7 +86,7 @@ class VexyPDFWerk:
             # Fire sometimes parses comma-separated values as tuples
             requested_formats = [str(f).strip() for f in formats]
         else:
-            requested_formats = [f.strip() for f in str(formats).split(',')]
+            requested_formats = [f.strip() for f in str(formats).split(",")]
 
         try:
             requested_formats = validate_formats(requested_formats)
@@ -97,15 +97,13 @@ class VexyPDFWerk:
         console.print(f"Requested formats: [green]{', '.join(requested_formats)}[/green]")
 
         # Check dependencies: ePub requires Markdown
-        needs_markdown = 'markdown' in requested_formats or 'epub' in requested_formats
-        if needs_markdown and 'markdown' not in requested_formats:
+        needs_markdown = "markdown" in requested_formats or "epub" in requested_formats
+        if needs_markdown and "markdown" not in requested_formats:
             console.print("[yellow]Note: ePub generation requires Markdown - will generate markdown content[/yellow]")
 
         # Run the processing pipeline
         try:
-            return asyncio.run(self._run_processing_pipeline(
-                input_path, output_path, requested_formats, config
-            ))
+            return asyncio.run(self._run_processing_pipeline(input_path, output_path, requested_formats, config))
         except KeyboardInterrupt:
             console.print("\n[yellow]Processing interrupted by user[/yellow]")
             console.print("[yellow]Tip:[/yellow] Partial results may be available in the output directory")
@@ -113,7 +111,7 @@ class VexyPDFWerk:
         except MemoryError:
             console.print("[red]Processing Failed - Insufficient Memory:[/red]")
             console.print("  The PDF file is too large to process with available system memory.")
-            console.print(f"  File size: {input_path.stat().st_size / (1024*1024):.1f} MB")
+            console.print(f"  File size: {input_path.stat().st_size / (1024 * 1024):.1f} MB")
             console.print("\n[yellow]Suggestions:[/yellow]")
             console.print("  • Try processing on a system with more RAM")
             console.print("  • Split the PDF into smaller sections")
@@ -159,7 +157,6 @@ class VexyPDFWerk:
             TimeElapsedColumn(),
             console=console,
         ) as progress:
-
             # Initialize processors
             try:
                 pdf_processor = PDFProcessor(config)
@@ -191,17 +188,15 @@ class VexyPDFWerk:
             formats_completed = []
 
             # Step 1: PDF Enhancement (if requested)
-            if 'pdfa' in requested_formats:
+            if "pdfa" in requested_formats:
                 task = progress.add_task("Enhancing PDF with OCR and PDF/A conversion...", total=1)
 
                 enhanced_pdf_path = output_path / f"{input_path.stem}_enhanced.pdf"
-                result = await pdf_processor.create_better_pdf(
-                    input_path, enhanced_pdf_path, progress, task
-                )
+                result = await pdf_processor.create_better_pdf(input_path, enhanced_pdf_path, progress, task)
 
                 if result.success:
                     progress.update(task, completed=1, description="PDF enhancement completed")
-                    formats_completed.append('pdfa')
+                    formats_completed.append("pdfa")
                     console.print(f"[green]✓[/green] Enhanced PDF created: {enhanced_pdf_path}")
                 else:
                     progress.update(task, completed=1, description="PDF enhancement failed")
@@ -213,17 +208,15 @@ class VexyPDFWerk:
 
             # Step 2: Markdown Generation (if requested or needed for ePub)
             markdown_result = None
-            if 'markdown' in requested_formats or 'epub' in requested_formats:
+            if "markdown" in requested_formats or "epub" in requested_formats:
                 task = progress.add_task("Converting to Markdown...", total=1)
 
-                markdown_result = await markdown_generator.generate_markdown(
-                    input_path, output_path
-                )
+                markdown_result = await markdown_generator.generate_markdown(input_path, output_path)
 
                 if markdown_result.success:
                     progress.update(task, completed=1, description="Markdown conversion completed")
-                    if 'markdown' in requested_formats:
-                        formats_completed.append('markdown')
+                    if "markdown" in requested_formats:
+                        formats_completed.append("markdown")
                     page_count = len(markdown_result.pages)
                     console.print(f"[green]✓[/green] Markdown created: {page_count} pages in {output_path}")
                 else:
@@ -231,7 +224,7 @@ class VexyPDFWerk:
                     console.print(f"[red]✗[/red] Markdown conversion failed: {markdown_result.error}")
 
             # Step 3: ePub Generation (if requested)
-            if 'epub' in requested_formats:
+            if "epub" in requested_formats:
                 task = progress.add_task("Generating ePub...", total=1)
 
                 if markdown_result and markdown_result.success:
@@ -243,13 +236,11 @@ class VexyPDFWerk:
                         epub_creator = EpubCreator(book_title=book_title, author=author)
                         epub_path = output_path / f"{input_path.stem}.epub"
 
-                        epub_result = await epub_creator.create_epub(
-                            markdown_result, epub_path, input_path
-                        )
+                        epub_result = await epub_creator.create_epub(markdown_result, epub_path, input_path)
 
                         if epub_result.success:
                             progress.update(task, completed=1, description="ePub generation completed")
-                            formats_completed.append('epub')
+                            formats_completed.append("epub")
                             console.print(f"[green]✓[/green] ePub created: {epub_path}")
                         else:
                             progress.update(task, completed=1, description="ePub generation failed")
@@ -272,24 +263,20 @@ class VexyPDFWerk:
                     console.print("[yellow]ePub generation skipped - markdown conversion required[/yellow]")
 
             # Step 4: Metadata YAML (if requested)
-            if 'yaml' in requested_formats:
+            if "yaml" in requested_formats:
                 task = progress.add_task("Generating metadata...", total=1)
 
                 try:
                     processing_time = time.time() - start_time
                     metadata = metadata_extractor.extract_metadata(
-                        input_path,
-                        pdf_info,
-                        markdown_result,
-                        formats_completed,
-                        processing_time
+                        input_path, pdf_info, markdown_result, formats_completed, processing_time
                     )
 
                     yaml_path = output_path / "metadata.yaml"
                     metadata_extractor.save_metadata_yaml(metadata, yaml_path)
 
                     progress.update(task, completed=1, description="Metadata generation completed")
-                    formats_completed.append('yaml')
+                    formats_completed.append("yaml")
                     console.print(f"[green]✓[/green] Metadata created: {yaml_path}")
 
                 except PermissionError as e:
@@ -301,8 +288,7 @@ class VexyPDFWerk:
                     error_type = type(e).__name__
                     console.print(f"[red]✗[/red] Metadata generation failed - {error_type}: {e}")
                     console.print(
-                        "[yellow]Tip:[/yellow] This usually indicates an issue with "
-                        "PDF analysis or YAML formatting"
+                        "[yellow]Tip:[/yellow] This usually indicates an issue with PDF analysis or YAML formatting"
                     )
 
         # Final summary
@@ -418,4 +404,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

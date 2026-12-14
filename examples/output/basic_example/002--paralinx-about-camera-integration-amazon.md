@@ -38,5 +38,5 @@ are now working eagerly and hard
 towards the US launch with Drylab 3.0,
 while keeping momentum in Europe
 with our existing system.
-[Drylab has kindly allowed this newsletter to be redone in HTML/CSS and converted to PDF
-with Prince. Navngen helped anonymize names in the process.]
+\[Drylab has kindly allowed this newsletter to be redone in HTML/CSS and converted to PDF
+with Prince. Navngen helped anonymize names in the process.\]

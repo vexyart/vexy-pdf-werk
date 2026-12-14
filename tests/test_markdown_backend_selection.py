@@ -77,10 +77,7 @@ def sample_pdf_path(tmp_path):
 @pytest.fixture
 def config():
     """Standard config for testing."""
-    return ConversionConfig(
-        paginate_markdown=True,
-        include_images=False
-    )
+    return ConversionConfig(paginate_markdown=True, include_images=False)
 
 
 class TestMarkerConverter:
@@ -92,7 +89,7 @@ class TestMarkerConverter:
         converter = MarkerConverter(config)
 
         # Test availability detection logic
-        if hasattr(converter, '_available'):
+        if hasattr(converter, "_available"):
             # If marker-pdf is installed, should be available
             if importlib.util.find_spec("marker") is not None:
                 assert converter._available is True
@@ -114,10 +111,7 @@ class TestMarkerConverter:
         assert len(result.pages) > 0
         assert all(isinstance(page, MarkdownPage) for page in result.pages)
 
-    @pytest.mark.skipif(
-        importlib.util.find_spec("marker") is None,
-        reason="marker-pdf not installed"
-    )
+    @pytest.mark.skipif(importlib.util.find_spec("marker") is None, reason="marker-pdf not installed")
     @pytest.mark.asyncio
     async def test_marker_converter_real_conversion(self, config, sample_pdf_path):
         """Test MarkerConverter with real marker-pdf integration (if available)."""
@@ -142,7 +136,7 @@ class TestMarkItDownConverter:
         converter = MarkItDownConverter(config)
 
         # Test availability detection logic
-        if hasattr(converter, '_available'):
+        if hasattr(converter, "_available"):
             # If markitdown is installed, should be available
             if importlib.util.find_spec("markitdown") is not None:
                 assert converter._available is True
@@ -164,10 +158,7 @@ class TestMarkItDownConverter:
         assert len(result.pages) > 0
         assert all(isinstance(page, MarkdownPage) for page in result.pages)
 
-    @pytest.mark.skipif(
-        importlib.util.find_spec("markitdown") is None,
-        reason="markitdown not installed"
-    )
+    @pytest.mark.skipif(importlib.util.find_spec("markitdown") is None, reason="markitdown not installed")
     @pytest.mark.asyncio
     async def test_markitdown_converter_real_conversion(self, config, sample_pdf_path):
         """Test MarkItDownConverter with real markitdown integration (if available)."""
@@ -192,7 +183,7 @@ class TestDoclingConverter:
         converter = DoclingConverter(config)
 
         # Test availability detection logic
-        if hasattr(converter, '_available'):
+        if hasattr(converter, "_available"):
             # If docling is installed, should be available
             if importlib.util.find_spec("docling") is not None:
                 assert converter._available is True
@@ -214,10 +205,7 @@ class TestDoclingConverter:
         assert len(result.pages) > 0
         assert all(isinstance(page, MarkdownPage) for page in result.pages)
 
-    @pytest.mark.skipif(
-        importlib.util.find_spec("docling") is None,
-        reason="docling not installed"
-    )
+    @pytest.mark.skipif(importlib.util.find_spec("docling") is None, reason="docling not installed")
     @pytest.mark.asyncio
     async def test_docling_converter_real_conversion(self, config, sample_pdf_path):
         """Test DoclingConverter with real docling integration (if available)."""
@@ -299,11 +287,11 @@ This is the conclusion.
         for ConverterClass in [MarkerConverter, MarkItDownConverter, DoclingConverter]:
             converter = ConverterClass(config)
 
-            if hasattr(converter, '_split_marker_output_to_pages'):
+            if hasattr(converter, "_split_marker_output_to_pages"):
                 pages = converter._split_marker_output_to_pages(content_with_headers, tmp_path / "test.pdf")
-            elif hasattr(converter, '_split_markitdown_output_to_pages'):
+            elif hasattr(converter, "_split_markitdown_output_to_pages"):
                 pages = converter._split_markitdown_output_to_pages(content_with_headers, tmp_path / "test.pdf")
-            elif hasattr(converter, '_split_docling_output_to_pages'):
+            elif hasattr(converter, "_split_docling_output_to_pages"):
                 pages = converter._split_docling_output_to_pages(content_with_headers, tmp_path / "test.pdf")
             else:
                 continue
@@ -324,12 +312,11 @@ This is the conclusion.
 
         # Mock the converter classes to track which is selected
         with patch.multiple(
-            'vexy_pdf_werk.core.markdown_converter',
+            "vexy_pdf_werk.core.markdown_converter",
             MarkerConverter=MagicMock(),
             MarkItDownConverter=MagicMock(),
-            DoclingConverter=MagicMock()
+            DoclingConverter=MagicMock(),
         ) as mocks:
-
             # Make all converters appear available
             for mock_converter in mocks.values():
                 instance = MagicMock()
@@ -340,7 +327,7 @@ This is the conclusion.
             generator = MarkdownGenerator(config)
 
             # Should select marker first (highest priority)
-            mocks['MarkerConverter'].assert_called_once()
+            mocks["MarkerConverter"].assert_called_once()
 
 
 class TestConverterPerformanceAndQuality:
@@ -359,12 +346,12 @@ class TestConverterPerformanceAndQuality:
             ("basic", BasicConverter),
             ("marker", MarkerConverter),
             ("markitdown", MarkItDownConverter),
-            ("docling", DoclingConverter)
+            ("docling", DoclingConverter),
         ]:
             converter = ConverterClass(config)
 
             # Skip if not available
-            if hasattr(converter, '_available') and not converter._available:
+            if hasattr(converter, "_available") and not converter._available:
                 continue
 
             start_time = asyncio.get_event_loop().time()
@@ -372,10 +359,10 @@ class TestConverterPerformanceAndQuality:
             end_time = asyncio.get_event_loop().time()
 
             results[name] = {
-                'processing_time': end_time - start_time,
-                'success': result.success,
-                'page_count': len(result.pages),
-                'word_count': sum(len(page.content.split()) for page in result.pages)
+                "processing_time": end_time - start_time,
+                "success": result.success,
+                "page_count": len(result.pages),
+                "word_count": sum(len(page.content.split()) for page in result.pages),
             }
 
         # Basic assertions about results
@@ -383,6 +370,6 @@ class TestConverterPerformanceAndQuality:
 
         # All successful conversions should produce content
         for name, result in results.items():
-            if result['success']:
-                assert result['page_count'] > 0
-                assert result['word_count'] > 0
+            if result["success"]:
+                assert result["page_count"] > 0
+                assert result["word_count"] > 0

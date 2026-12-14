@@ -49,18 +49,11 @@ class ClaudeCLIService(AIService):
         """Correct OCR errors using Claude CLI."""
         prompt = self._create_correction_prompt(text, context)
 
-        cmd = [
-            "claude",
-            "--model", "claude-sonnet-4-20250514",
-            "--dangerously-skip-permissions",
-            "-p", prompt
-        ]
+        cmd = ["claude", "--model", "claude-sonnet-4-20250514", "--dangerously-skip-permissions", "-p", prompt]
 
         try:
             proc = await asyncio.create_subprocess_exec(
-                *cmd,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+                *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
             )
 
             stdout, stderr = await proc.communicate()
@@ -126,18 +119,11 @@ Return the enhanced text in markdown format, nothing else.""".strip()
 
     async def _call_claude(self, prompt: str, fallback: str) -> str:
         """Generic Claude CLI call with fallback."""
-        cmd = [
-            "claude",
-            "--model", "claude-sonnet-4-20250514",
-            "--dangerously-skip-permissions",
-            "-p", prompt
-        ]
+        cmd = ["claude", "--model", "claude-sonnet-4-20250514", "--dangerously-skip-permissions", "-p", prompt]
 
         try:
             proc = await asyncio.create_subprocess_exec(
-                *cmd,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+                *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
             )
 
             stdout, stderr = await proc.communicate()
@@ -155,12 +141,7 @@ Return the enhanced text in markdown format, nothing else.""".strip()
     def is_available(self) -> bool:
         """Check if Claude CLI is available."""
         try:
-            result = subprocess.run(
-                ["claude", "--version"],
-                capture_output=True,
-                text=True,
-                timeout=5
-            )
+            result = subprocess.run(["claude", "--version"], capture_output=True, text=True, timeout=5)
             return result.returncode == 0
         except (subprocess.SubprocessError, FileNotFoundError):
             return False
@@ -216,14 +197,13 @@ class GeminiCLIService(AIService):
             "gemini",
             "-c",  # Continue conversation
             "-y",  # Yes to prompts
-            "-p", prompt
+            "-p",
+            prompt,
         ]
 
         try:
             proc = await asyncio.create_subprocess_exec(
-                *cmd,
-                stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+                *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
             )
 
             stdout, stderr = await proc.communicate()
@@ -266,11 +246,7 @@ Return only the corrected text, nothing else.""".strip()
     def is_available(self) -> bool:
         """Check if Gemini CLI is available."""
         try:
-            result = subprocess.run(
-                ["gemini", "--version"],
-                capture_output=True,
-                timeout=5
-            )
+            result = subprocess.run(["gemini", "--version"], capture_output=True, timeout=5)
             return result.returncode == 0
         except (subprocess.SubprocessError, FileNotFoundError):
             return False

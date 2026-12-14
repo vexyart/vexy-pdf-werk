@@ -37,6 +37,7 @@ def create_valid_test_pdf(file_path: Path, content: str = "Test PDF Content") ->
     # Quick validation with pikepdf
     try:
         import pikepdf
+
         with pikepdf.open(file_path) as pdf:
             if len(pdf.pages) == 0:
                 raise RuntimeError(f"Created PDF has no pages: {file_path}")
@@ -47,7 +48,7 @@ def create_valid_test_pdf(file_path: Path, content: str = "Test PDF Content") ->
 @pytest.fixture
 def sample_pdf_path() -> Generator[Path, None, None]:
     """Create a temporary PDF file path for testing."""
-    with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as tmp:
+    with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
         pdf_path = Path(tmp.name)
 
     create_valid_test_pdf(pdf_path)
@@ -60,6 +61,7 @@ def sample_pdf_path() -> Generator[Path, None, None]:
 @pytest.fixture
 def async_mock_pdf_reader():
     """Create a mock PDF reader for async testing."""
+
     def create_mock_reader(pages_content: list[str]):
         mock_pages = []
         for content in pages_content:
@@ -77,6 +79,7 @@ def async_mock_pdf_reader():
 @pytest.fixture
 def async_converter_mock():
     """Create standardized async converter mocks."""
+
     class AsyncConverterMock:
         def __init__(self):
             self.convert_pdf = AsyncMock()
@@ -94,11 +97,7 @@ def async_converter_mock():
                 pages = []
 
             result = MarkdownResult(
-                success=success,
-                pages=pages,
-                error=error,
-                total_pages=len(pages),
-                processing_time=0.1
+                success=success, pages=pages, error=error, total_pages=len(pages), processing_time=0.1
             )
             self.convert_pdf.return_value = result
 
@@ -108,6 +107,7 @@ def async_converter_mock():
 @pytest.fixture
 def async_file_operations():
     """Mock async file operations consistently."""
+
     class AsyncFileMock:
         def __init__(self):
             self.aopen = self._create_async_context_manager()
@@ -115,6 +115,7 @@ def async_file_operations():
 
         def _create_async_context_manager(self):
             """Create a proper async context manager mock."""
+
             class AsyncContextManager:
                 def __init__(self):
                     self.file_mock = AsyncMock()
@@ -143,6 +144,7 @@ def async_file_operations():
 @pytest.fixture
 def thread_pool_executor_mock():
     """Mock ThreadPoolExecutor for consistent async testing."""
+
     class ThreadPoolMock:
         def __init__(self):
             self.executor_mock = Mock()
@@ -189,13 +191,8 @@ class AsyncTestHelper:
 
         pages = []
         for i in range(count):
-            content = content_template.format(n=i+1)
-            page = MarkdownPage(
-                page_number=i,
-                content=content,
-                title=f"Page {i+1}",
-                slug=f"page-{i+1}"
-            )
+            content = content_template.format(n=i + 1)
+            page = MarkdownPage(page_number=i, content=content, title=f"Page {i + 1}", slug=f"page-{i + 1}")
             pages.append(page)
         return pages
 

@@ -44,7 +44,7 @@ def generate_page_slug(content: str, max_length: int = 50) -> str:
 
     # Stage 1: Extract first meaningful line/sentence
     # Split content into lines for processing
-    lines = content.strip().split('\n')
+    lines = content.strip().split("\n")
     text = ""
 
     # Find the first line with substantial content (>10 characters)
@@ -61,8 +61,8 @@ def generate_page_slug(content: str, max_length: int = 50) -> str:
 
     # Stage 2: Clean markdown and formatting artifacts
     # Remove common markdown syntax that could interfere with slug generation
-    text = re.sub(r'[#*_`\[\]()]', '', text)  # Remove markdown symbols
-    text = re.sub(r'\s+', ' ', text).strip()   # Normalize whitespace
+    text = re.sub(r"[#*_`\[\]()]", "", text)  # Remove markdown symbols
+    text = re.sub(r"\s+", " ", text).strip()  # Normalize whitespace
 
     # Stage 3: Intelligent truncation at word boundaries
     if len(text) > max_length:
@@ -70,7 +70,7 @@ def generate_page_slug(content: str, max_length: int = 50) -> str:
         text = text[:max_length]
 
         # Find the last space to avoid cutting words in half
-        last_space = text.rfind(' ')
+        last_space = text.rfind(" ")
 
         # Only truncate at word boundary if we don't lose too much content
         # (at least half the max length should remain)
@@ -84,7 +84,7 @@ def generate_page_slug(content: str, max_length: int = 50) -> str:
     # Stage 5: Final length validation and cleanup
     # Ensure slug doesn't exceed max length (slugify might add dashes)
     if len(slug) > max_length:
-        slug = slug[:max_length].rstrip('-')  # Remove trailing dashes
+        slug = slug[:max_length].rstrip("-")  # Remove trailing dashes
 
     # Stage 6: Fallback for edge cases
     # If slug is empty or too short after processing, use a generic fallback
@@ -105,4 +105,3 @@ def sanitize_file_slug(filename: str) -> str:
         Sanitized filename
     """
     return sanitize_filename(filename, replacement_text="-")
-

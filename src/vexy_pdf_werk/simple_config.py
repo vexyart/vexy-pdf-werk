@@ -31,6 +31,7 @@ class SimpleConfig:
             # Simple TOML loading (basic implementation)
             try:
                 import toml
+
                 data = toml.load(config_file)
 
                 # Extract only the fields we care about
@@ -65,6 +66,7 @@ class SimpleConfig:
 
         try:
             import toml
+
             with open(config_file, "w") as f:
                 toml.dump(config_data, f)
         except Exception:

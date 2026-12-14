@@ -23,8 +23,8 @@ Initialization Failed - RuntimeError:
 **Fix:**
 
 1. Install `ocrmypdf`, for example with `uv tool install ocrmypdf` or `brew install ocrmypdf`.
-2. Check that the shell finds it: `ocrmypdf --version`.
-3. Run `vpw process` again.
+1. Check that the shell finds it: `ocrmypdf --version`.
+1. Run `vpw process` again.
 
 The same message with `'qpdf'` means `qpdf` is missing. Install it with your system package manager. See [Installation](installation.md#install-the-external-tools).
 
@@ -34,14 +34,14 @@ VPW checks the file name, not the content. Rename the file so it ends in `.pdf` 
 
 Other messages from the input check:
 
-| Message | Meaning |
-|---|---|
-| `PDF file not found: ...` | The path does not exist. Check the spelling and the current folder. |
-| `Path is not a file: ...` | The path is a folder. Pass one PDF file. For many files, use a shell loop. |
-| `PDF file is empty: ...` | The file has 0 bytes. |
-| `PDF file is password protected: ...` | Remove the password first, for example with `qpdf --decrypt --password=... in.pdf out.pdf`. |
-| `PDF structure error: ...` | `pikepdf` could not parse the file. Try `qpdf --check` on it, or repair it with `qpdf in.pdf out.pdf`. |
-| `PDF file has no pages: ...` | The PDF opens but contains no pages. |
+| Message                               | Meaning                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `PDF file not found: ...`             | The path does not exist. Check the spelling and the current folder.                                    |
+| `Path is not a file: ...`             | The path is a folder. Pass one PDF file. For many files, use a shell loop.                             |
+| `PDF file is empty: ...`              | The file has 0 bytes.                                                                                  |
+| `PDF file is password protected: ...` | Remove the password first, for example with `qpdf --decrypt --password=... in.pdf out.pdf`.            |
+| `PDF structure error: ...`            | `pikepdf` could not parse the file. Try `qpdf --check` on it, or repair it with `qpdf in.pdf out.pdf`. |
+| `PDF file has no pages: ...`          | The PDF opens but contains no pages.                                                                   |
 
 ## The enhanced PDF has no text layer
 
@@ -77,7 +77,7 @@ The other formats are still produced after this error.
 **Fix:** either install an optional backend that does its own layout and OCR analysis, such as `marker-pdf` or `docling`, or create a text layer first:
 
 1. Run `vpw process scan.pdf --formats pdfa` with `force_ocr = true`.
-2. Run `vpw process output/scan/scan_enhanced.pdf --formats markdown`.
+1. Run `vpw process output/scan/scan_enhanced.pdf --formats markdown`.
 
 ## My chosen backend was not used
 
@@ -102,7 +102,7 @@ Use the exact keys `pdfa`, `markdown`, `epub` and `yaml`, separated by commas wi
 A value in `config.toml` has the wrong type, or the file is not valid TOML.
 
 1. Run `vpw config --show` to see the path of the file.
-2. Fix the value, or move the file away and run `vpw config --init` to write a fresh default file.
+1. Fix the value, or move the file away and run `vpw config --init` to write a fresh default file.
 
 ## The banner shows `<bound method ...>`
 

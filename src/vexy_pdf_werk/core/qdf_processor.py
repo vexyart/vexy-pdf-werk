@@ -10,6 +10,7 @@ from typing import Any, Dict, List
 
 from loguru import logger
 
+
 class QDFProcessor:
     """Handles the conversion of PDF pages to and from QDF/JSON format."""
 
@@ -18,20 +19,9 @@ class QDFProcessor:
 
     async def pdf_to_qdf_json(self, pdf_path: Path, page_num: int) -> Dict[str, Any]:
         """Converts a single PDF page to its QDF/JSON representation."""
-        cmd = [
-            self.qpdf_cmd,
-            "--qdf",
-            "--json",
-            str(pdf_path),
-            f"--pages",
-            ".",
-            f"{page_num+1}",
-            "-"
-        ]
+        cmd = [self.qpdf_cmd, "--qdf", "--json", str(pdf_path), f"--pages", ".", f"{page_num + 1}", "-"]
         proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+            *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
         stdout, stderr = await proc.communicate()
         if proc.returncode != 0:
@@ -43,8 +33,8 @@ class QDFProcessor:
                     "qpdf_cmd": self.qpdf_cmd,
                     "return_code": proc.returncode,
                     "error_message": stderr.decode(),
-                    "process_stage": "qdf_to_json_error"
-                }
+                    "process_stage": "qdf_to_json_error",
+                },
             )
             raise RuntimeError(f"qpdf to JSON conversion failed: {stderr.decode()}")
 
@@ -56,8 +46,8 @@ class QDFProcessor:
                 "page_number": page_num + 1,
                 "qdf_objects_count": len(qdf_data.get("objects", {})),
                 "json_size_bytes": len(stdout),
-                "process_stage": "qdf_to_json_success"
-            }
+                "process_stage": "qdf_to_json_success",
+            },
         )
         return qdf_data
 
@@ -80,8 +70,8 @@ class QDFProcessor:
                 extra={
                     "qdf_objects_count": len(qdf_json.get("objects", {})),
                     "diff_provided": diff is not None,
-                    "process_stage": "qdf_diff_empty"
-                }
+                    "process_stage": "qdf_diff_empty",
+                },
             )
             return qdf_json
 
@@ -94,9 +84,9 @@ class QDFProcessor:
                     extra={
                         "qdf_objects_count": len(qdf_json.get("objects", {})),
                         "original_text_length": len(original_text),
-                        "diff_lines": len(diff.split('\n')),
-                        "process_stage": "qdf_no_text_content"
-                    }
+                        "diff_lines": len(diff.split("\n")),
+                        "process_stage": "qdf_no_text_content",
+                    },
                 )
                 return qdf_json
 
@@ -112,10 +102,10 @@ class QDFProcessor:
                     "original_text_chars": len(original_text),
                     "modified_text_chars": len(modified_text),
                     "text_change_chars": len(modified_text) - len(original_text),
-                    "diff_lines": len(diff.split('\n')),
+                    "diff_lines": len(diff.split("\n")),
                     "qdf_objects_count": len(qdf_json.get("objects", {})),
-                    "process_stage": "qdf_diff_applied"
-                }
+                    "process_stage": "qdf_diff_applied",
+                },
             )
             return updated_qdf
 
@@ -124,28 +114,20 @@ class QDFProcessor:
                 "Failed to apply diff to QDF",
                 extra={
                     "qdf_objects_count": len(qdf_json.get("objects", {})),
-                    "diff_lines": len(diff.split('\n')),
+                    "diff_lines": len(diff.split("\n")),
                     "error_message": str(e),
                     "error_type": type(e).__name__,
-                    "process_stage": "qdf_diff_error"
-                }
+                    "process_stage": "qdf_diff_error",
+                },
             )
             return qdf_json
 
     async def qdf_json_to_pdf(self, qdf_json: Dict[str, Any], output_path: Path):
         """Converts a QDF/JSON object back to a PDF file."""
         qdf_content = json.dumps(qdf_json)
-        cmd = [
-            self.qpdf_cmd,
-            "--qdf",
-            "-",
-            str(output_path)
-        ]
+        cmd = [self.qpdf_cmd, "--qdf", "-", str(output_path)]
         proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdin=asyncio.subprocess.PIPE,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+            *cmd, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
         stdout, stderr = await proc.communicate(input=qdf_content.encode())
         if proc.returncode != 0:
@@ -158,8 +140,8 @@ class QDFProcessor:
                     "qpdf_cmd": self.qpdf_cmd,
                     "return_code": proc.returncode,
                     "error_message": stderr.decode(),
-                    "process_stage": "qdf_to_pdf_error"
-                }
+                    "process_stage": "qdf_to_pdf_error",
+                },
             )
             raise RuntimeError(f"qpdf from JSON conversion failed: {stderr.decode()}")
 
@@ -170,19 +152,19 @@ class QDFProcessor:
                 "output_path": str(output_path),
                 "qdf_objects_count": len(qdf_json.get("objects", {})),
                 "qdf_content_size_bytes": len(qdf_content.encode()),
-                "process_stage": "qdf_to_pdf_success"
-            }
+                "process_stage": "qdf_to_pdf_success",
+            },
         )
 
     def _apply_unified_diff(self, original_text: str, diff: str) -> str:
         """Applies a unified diff to text and returns the modified version."""
         # Parse the unified diff format
-        lines = diff.strip().split('\n')
+        lines = diff.strip().split("\n")
 
         # Skip header lines (@@, ---, +++ etc.)
         diff_lines = []
         for line in lines:
-            if line.startswith('@@') or line.startswith('---') or line.startswith('+++'):
+            if line.startswith("@@") or line.startswith("---") or line.startswith("+++"):
                 continue
             diff_lines.append(line)
 
@@ -193,8 +175,8 @@ class QDFProcessor:
                     "original_text_chars": len(original_text),
                     "diff_total_lines": len(lines),
                     "diff_content_lines": len(diff_lines),
-                    "process_stage": "qdf_diff_no_content"
-                }
+                    "process_stage": "qdf_diff_no_content",
+                },
             )
             return original_text
 
@@ -202,21 +184,21 @@ class QDFProcessor:
         # This is a simplified diff application - for production use,
         # a proper diff library like 'difflib' or 'patch' would be better
 
-        original_lines = original_text.split('\n')
+        original_lines = original_text.split("\n")
         result_lines = []
 
         i = 0
         for diff_line in diff_lines:
-            if diff_line.startswith(' '):
+            if diff_line.startswith(" "):
                 # Context line - keep as is
                 if i < len(original_lines):
                     result_lines.append(original_lines[i])
                     i += 1
-            elif diff_line.startswith('-'):
+            elif diff_line.startswith("-"):
                 # Deletion - skip the original line
                 if i < len(original_lines):
                     i += 1
-            elif diff_line.startswith('+'):
+            elif diff_line.startswith("+"):
                 # Addition - add the new line
                 result_lines.append(diff_line[1:])  # Remove the + prefix
 
@@ -225,12 +207,13 @@ class QDFProcessor:
             result_lines.append(original_lines[i])
             i += 1
 
-        return '\n'.join(result_lines)
+        return "\n".join(result_lines)
 
     def _update_text_streams_in_qdf(self, qdf_json: Dict[str, Any], new_text: str) -> Dict[str, Any]:
         """Updates text streams in QDF JSON with new content."""
         # Create a deep copy to avoid modifying the original
         import copy
+
         updated_qdf = copy.deepcopy(qdf_json)
 
         # For simplicity, replace all text stream data with the new text

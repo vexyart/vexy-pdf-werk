@@ -23,7 +23,7 @@ def validate_pdf_file(pdf_path: Path) -> None:
     if not pdf_path.is_file():
         raise ValueError(f"Path is not a file: {pdf_path}")
 
-    if pdf_path.suffix.lower() != '.pdf':
+    if pdf_path.suffix.lower() != ".pdf":
         raise ValueError(f"File must have .pdf extension: {pdf_path}")
 
     if pdf_path.stat().st_size == 0:
@@ -72,7 +72,7 @@ def validate_formats(formats: list[str]) -> list[str]:
     Raises:
         ValueError: If any format is invalid
     """
-    valid_formats = {'pdfa', 'markdown', 'epub', 'yaml'}
+    valid_formats = {"pdfa", "markdown", "epub", "yaml"}
     normalized_formats = []
 
     for fmt in formats:
@@ -86,4 +86,3 @@ def validate_formats(formats: list[str]) -> list[str]:
         raise ValueError("At least one output format must be specified")
 
     return normalized_formats
-

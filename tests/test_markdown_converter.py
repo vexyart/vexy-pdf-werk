@@ -16,12 +16,7 @@ class TestMarkdownPage:
 
     def test_markdown_page_creation(self):
         """Test basic MarkdownPage creation."""
-        page = MarkdownPage(
-            page_number=0,
-            content="Test content",
-            title="Test Title",
-            slug="test-title"
-        )
+        page = MarkdownPage(page_number=0, content="Test content", title="Test Title", slug="test-title")
 
         assert page.page_number == 0
         assert page.content == "Test content"
@@ -67,11 +62,7 @@ class TestBasicConverter:
     @pytest.fixture
     def config(self):
         """Create test configuration."""
-        return ConversionConfig(
-            markdown_backend="basic",
-            paginate_markdown=True,
-            include_images=False
-        )
+        return ConversionConfig(markdown_backend="basic", paginate_markdown=True, include_images=False)
 
     @pytest.fixture
     def converter(self, config):
@@ -218,9 +209,10 @@ class TestBasicConverter:
         mock_reader = Mock()
         mock_reader.pages = [mock_page1, mock_page2]
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+        ):
             result = await converter.convert_pdf(sample_pdf_path)
 
             assert result.success is True
@@ -249,9 +241,10 @@ class TestBasicConverter:
         mock_reader = Mock()
         mock_reader.pages = [mock_page]
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+        ):
             result = await converter.convert_pdf(sample_pdf_path)
 
             assert result.success is True
@@ -271,9 +264,10 @@ class TestBasicConverter:
         mock_reader = Mock()
         mock_reader.pages = [mock_page]
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+        ):
             result = await converter.convert_pdf(sample_pdf_path)
 
             assert result.success is True  # Should still succeed overall
@@ -287,9 +281,10 @@ class TestBasicConverter:
     @pytest.mark.asyncio
     async def test_convert_pdf_reader_creation_error(self, converter, sample_pdf_path):
         """Test PDF conversion when PDF reader creation fails."""
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', side_effect=Exception("Invalid PDF")):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", side_effect=Exception("Invalid PDF")),
+        ):
             result = await converter.convert_pdf(sample_pdf_path)
 
             assert result.success is False
@@ -331,7 +326,7 @@ class TestMarkdownGenerator:
         """Test converter creation for unknown backend."""
         config.markdown_backend = "unknown_backend"
 
-        with patch('vexy_pdf_werk.core.markdown_converter.logger') as mock_logger:
+        with patch("vexy_pdf_werk.core.markdown_converter.logger") as mock_logger:
             generator = MarkdownGenerator(config)
 
             # Should fall back to basic
@@ -348,11 +343,7 @@ class TestIntegrationScenarios:
     @pytest.fixture
     def config(self):
         """Create test configuration."""
-        return ConversionConfig(
-            markdown_backend="basic",
-            paginate_markdown=True,
-            include_images=False
-        )
+        return ConversionConfig(markdown_backend="basic", paginate_markdown=True, include_images=False)
 
     @pytest.fixture
     def converter(self, config):
@@ -393,9 +384,10 @@ class TestIntegrationScenarios:
         mock_reader = Mock()
         mock_reader.pages = mock_pages
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader):
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+        ):
             with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
                 result = await converter.convert_pdf(Path(tmp.name))
 
@@ -429,12 +421,14 @@ class TestIntegrationScenarios:
         test_cases = [
             ("FileNotFoundError", FileNotFoundError("File not found")),
             ("PermissionError", PermissionError("Access denied")),
-            ("Generic Exception", Exception("Corrupted PDF data"))
+            ("Generic Exception", Exception("Corrupted PDF data")),
         ]
 
         for error_name, error in test_cases:
-            with patch('builtins.open', side_effect=error), \
-                 tempfile.NamedTemporaryFile(suffix=f"_malformed_{error_name}.pdf") as tmp:
+            with (
+                patch("builtins.open", side_effect=error),
+                tempfile.NamedTemporaryFile(suffix=f"_malformed_{error_name}.pdf") as tmp,
+            ):
                 result = await converter.convert_pdf(Path(tmp.name))
 
                 assert result.success is False
@@ -447,8 +441,7 @@ class TestIntegrationScenarios:
         """Test handling of special characters and encodings."""
         # Mock page with special characters
         special_content = (
-            "Café Münchën: A Guide to Special Characters\n\n"
-            "This document contains: àáâãäåæçèéêë\nAnd symbols: ©®™€£¥§¶"
+            "Café Münchën: A Guide to Special Characters\n\nThis document contains: àáâãäåæçèéêë\nAnd symbols: ©®™€£¥§¶"
         )
 
         mock_page = Mock()
@@ -457,10 +450,11 @@ class TestIntegrationScenarios:
         mock_reader = Mock()
         mock_reader.pages = [mock_page]
 
-        with patch('builtins.open', mock_open(read_data=b'fake_pdf_data')), \
-             patch('pypdf.PdfReader', return_value=mock_reader), \
-             tempfile.NamedTemporaryFile(suffix="_special_chars.pdf") as tmp:
-
+        with (
+            patch("builtins.open", mock_open(read_data=b"fake_pdf_data")),
+            patch("pypdf.PdfReader", return_value=mock_reader),
+            tempfile.NamedTemporaryFile(suffix="_special_chars.pdf") as tmp,
+        ):
             result = await converter.convert_pdf(Path(tmp.name))
 
             assert result.success is True

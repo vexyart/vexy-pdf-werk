@@ -11,10 +11,9 @@ pdf_info:
   creation_date: D:20240103093826+01'00'
 processing:
   formats_generated:
-  - markdown
-  - epub
+    - markdown
+    - epub
   markdown_pages: 3
 content:
   estimated_word_count: 1061
-  first_page_preview: Two-Column Document with Lorem Ipsum Your Name January 3, 2024
-    Abstract This is a sample document with two columns ﬁlled
+  first_page_preview: Two-Column Document with Lorem Ipsum Your Name January 3, 2024 Abstract This is a sample document with two columns ﬁlled

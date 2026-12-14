@@ -7,7 +7,9 @@ slug: "holmsen-torstein-hansen-and-jostein"
 
 Holmsen, Torstein Hansen, and Jostein
 Aanensen. We look forward to working with
+
 ## you!
+
 Sales: Return customer rate is now 80%,
 proving value and willingness to pay. Film
 Factory Montreal is our first customer in

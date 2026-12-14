@@ -11,35 +11,35 @@ This page converts one PDF into all four formats and shows what each output file
 
 1. Run `vpw process` on the file:
 
-    ```bash
-    vpw process multicolumn.pdf
-    ```
+   ```bash
+   vpw process multicolumn.pdf
+   ```
 
-    VPW prints the input path, the output directory and the requested formats, then shows one progress line per step. The run ends with a summary:
+   VPW prints the input path, the output directory and the requested formats, then shows one progress line per step. The run ends with a summary:
 
-    ```text
-    Processing completed in 0.3s
-    Formats created: pdfa, markdown, epub, yaml
-    Output directory: output/multicolumn
-    0
-    ```
+   ```text
+   Processing completed in 0.3s
+   Formats created: pdfa, markdown, epub, yaml
+   Output directory: output/multicolumn
+   0
+   ```
 
-    The final `0` is the command's result: at least one format was produced. See [Command line](cli.md#result-and-exit-status).
+   The final `0` is the command's result: at least one format was produced. See [Command line](cli.md#result-and-exit-status).
 
-2. List the output directory:
+1. List the output directory:
 
-    ```bash
-    ls output/multicolumn
-    ```
+   ```bash
+   ls output/multicolumn
+   ```
 
-    ```text
-    0--two-column-document-with-lorem-ipsum.md
-    1--lacus-vel-est-curabitur-consectetuer.md
-    2--table-1-eu-countries-information.md
-    metadata.yaml
-    multicolumn.epub
-    multicolumn_enhanced.pdf
-    ```
+   ```text
+   0--two-column-document-with-lorem-ipsum.md
+   1--lacus-vel-est-curabitur-consectetuer.md
+   2--table-1-eu-countries-information.md
+   metadata.yaml
+   multicolumn.epub
+   multicolumn_enhanced.pdf
+   ```
 
 When you give no `--output_dir`, VPW writes to `./output/<stem>/`, where `<stem>` is the PDF file name without `.pdf`. It creates the directory if needed.
 

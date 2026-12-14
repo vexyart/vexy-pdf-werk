@@ -11,8 +11,8 @@ pdf_info:
   creation_date: D:20220920081517+02'00'
 processing:
   formats_generated:
-  - markdown
-  - epub
+    - markdown
+    - epub
   markdown_pages: 1
 content:
   estimated_word_count: 8

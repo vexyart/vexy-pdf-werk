@@ -22,6 +22,7 @@ from .qdf_processor import QDFProcessor
 @dataclass
 class PDFInfo:
     """Information about a PDF file."""
+
     path: Path
     pages: int
     has_text: bool
@@ -35,6 +36,7 @@ class PDFInfo:
 @dataclass
 class ProcessingResult:
     """Result of PDF processing."""
+
     success: bool
     output_path: Path | None = None
     pdf_info: PDFInfo | None = None
@@ -130,9 +132,9 @@ class PDFProcessor:
 
                 # Extract metadata
                 metadata = pdf.docinfo
-                title = str(metadata.get('/Title')) if metadata.get('/Title') else None
-                author = str(metadata.get('/Author')) if metadata.get('/Author') else None
-                creation_date = str(metadata.get('/CreationDate')) if metadata.get('/CreationDate') else None
+                title = str(metadata.get("/Title")) if metadata.get("/Title") else None
+                author = str(metadata.get("/Author")) if metadata.get("/Author") else None
+                creation_date = str(metadata.get("/CreationDate")) if metadata.get("/CreationDate") else None
 
                 # Analyze content characteristics
                 has_text = False
@@ -149,7 +151,7 @@ class PDFProcessor:
 
                     # Check for text content
                     try:
-                        if '/Contents' in page:
+                        if "/Contents" in page:
                             # Simple heuristic: check if page has substantive content
                             has_text = True
                             text_content_found += 1
@@ -158,10 +160,10 @@ class PDFProcessor:
 
                     # Check for images
                     try:
-                        if '/Resources' in page and '/XObject' in page['/Resources']:
-                            xobjects = page['/Resources']['/XObject']
+                        if "/Resources" in page and "/XObject" in page["/Resources"]:
+                            xobjects = page["/Resources"]["/XObject"]
                             for _obj_name, obj in xobjects.items():
-                                if hasattr(obj, 'get') and obj.get('/Subtype') == '/Image':
+                                if hasattr(obj, "get") and obj.get("/Subtype") == "/Image":
                                     has_images = True
                                     image_content_found += 1
                                     break
@@ -174,8 +176,7 @@ class PDFProcessor:
                     is_scanned = True
 
                 logger.info(
-                    f"PDF analysis complete: {pages} pages, text={has_text}, "
-                    f"images={has_images}, scanned={is_scanned}"
+                    f"PDF analysis complete: {pages} pages, text={has_text}, images={has_images}, scanned={is_scanned}"
                 )
 
                 return PDFInfo(
@@ -186,7 +187,7 @@ class PDFProcessor:
                     has_images=has_images,
                     title=title,
                     author=author,
-                    creation_date=creation_date
+                    creation_date=creation_date,
                 )
 
         except Exception as e:
@@ -195,11 +196,7 @@ class PDFProcessor:
             raise RuntimeError(msg) from e
 
     async def create_better_pdf(
-        self,
-        pdf_path: Path,
-        output_path: Path,
-        progress: Progress | None = None,
-        task_id: TaskID | None = None
+        self, pdf_path: Path, output_path: Path, progress: Progress | None = None, task_id: TaskID | None = None
     ) -> ProcessingResult:
         """
         Create an enhanced PDF/A version with OCR.
@@ -220,11 +217,7 @@ class PDFProcessor:
             validate_pdf_file(pdf_path)
         except (FileNotFoundError, ValueError, PermissionError) as e:
             return ProcessingResult(
-                success=False,
-                output_path=None,
-                pdf_info=None,
-                error=str(e),
-                processing_time=time.time() - start_time
+                success=False, output_path=None, pdf_info=None, error=str(e), processing_time=time.time() - start_time
             )
 
         # Get file size for logging context
@@ -236,8 +229,8 @@ class PDFProcessor:
                 "input_path": str(pdf_path),
                 "output_path": str(output_path),
                 "file_size_mb": round(file_size_mb, 2),
-                "process_stage": "start"
-            }
+                "process_stage": "start",
+            },
         )
 
         try:
@@ -256,8 +249,8 @@ class PDFProcessor:
                     "is_scanned": pdf_info.is_scanned,
                     "has_images": pdf_info.has_images,
                     "title": pdf_info.title,
-                    "process_stage": "analysis"
-                }
+                    "process_stage": "analysis",
+                },
             )
 
             if progress and task_id is not None:
@@ -279,8 +272,8 @@ class PDFProcessor:
                             "is_scanned": pdf_info.is_scanned,
                             "force_ocr": self.processing_config.force_ocr,
                             "ocr_language": self.processing_config.ocr_language,
-                            "process_stage": "ocr_start"
-                        }
+                            "process_stage": "ocr_start",
+                        },
                     )
 
                     ocr_output = temp_path / "ocr_enhanced.pdf"
@@ -292,8 +285,8 @@ class PDFProcessor:
                         extra={
                             "input_path": str(pdf_path),
                             "output_path": str(ocr_output),
-                            "process_stage": "ocr_complete"
-                        }
+                            "process_stage": "ocr_complete",
+                        },
                     )
                 else:
                     logger.info(
@@ -302,8 +295,8 @@ class PDFProcessor:
                             "input_path": str(pdf_path),
                             "has_text": pdf_info.has_text,
                             "is_scanned": pdf_info.is_scanned,
-                            "process_stage": "ocr_skip"
-                        }
+                            "process_stage": "ocr_skip",
+                        },
                     )
                     intermediate_pdf = pdf_path
 
@@ -353,15 +346,12 @@ class PDFProcessor:
                         "pages_processed": pdf_info.pages,
                         "ocr_applied": pdf_info.is_scanned or self.processing_config.force_ocr,
                         "ai_enhancement": self.ai_config.enabled,
-                        "process_stage": "complete_success"
-                    }
+                        "process_stage": "complete_success",
+                    },
                 )
 
                 return ProcessingResult(
-                    success=True,
-                    output_path=output_path,
-                    pdf_info=pdf_info,
-                    processing_time=processing_time
+                    success=True, output_path=output_path, pdf_info=pdf_info, processing_time=processing_time
                 )
 
         except Exception as e:
@@ -375,29 +365,23 @@ class PDFProcessor:
                     "processing_time_seconds": round(processing_time, 2),
                     "error_message": str(e),
                     "error_type": type(e).__name__,
-                    "process_stage": "complete_error"
-                }
+                    "process_stage": "complete_error",
+                },
             )
-            return ProcessingResult(
-                success=False,
-                error=str(e),
-                processing_time=processing_time
-            )
+            return ProcessingResult(success=False, error=str(e), processing_time=processing_time)
 
-    async def _enhance_with_ocr(
-        self,
-        input_pdf: Path,
-        output_pdf: Path,
-        pdf_info: PDFInfo
-    ) -> None:
+    async def _enhance_with_ocr(self, input_pdf: Path, output_pdf: Path, pdf_info: PDFInfo) -> None:
         """Enhance PDF with OCR using OCRmyPDF."""
         logger.info("Enhancing PDF with OCR")
 
         cmd = [
             self.ocrmypdf_cmd,
-            "--language", self.processing_config.ocr_language,
-            "--output-type", "pdfa-2",  # Create PDF/A-2b
-            "--optimize", "1" if self.processing_config.pdf_quality == "high" else "0",
+            "--language",
+            self.processing_config.ocr_language,
+            "--output-type",
+            "pdfa-2",  # Create PDF/A-2b
+            "--optimize",
+            "1" if self.processing_config.pdf_quality == "high" else "0",
         ]
 
         # Add processing options
@@ -427,9 +411,7 @@ class PDFProcessor:
 
         # Run OCRmyPDF
         proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+            *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
 
         _stdout, stderr = await proc.communicate()
@@ -511,7 +493,7 @@ class PDFProcessor:
                             try:
                                 qdf_json = await asyncio.wait_for(
                                     self.qdf_processor.pdf_to_qdf_json(pdf_path, i),
-                                    timeout=30.0  # 30 second timeout per page
+                                    timeout=30.0,  # 30 second timeout per page
                                 )
                             except asyncio.TimeoutError:
                                 logger.warning(f"QDF conversion timeout for page {page_num}, using original page")
@@ -552,7 +534,7 @@ class PDFProcessor:
                                 try:
                                     diff = await asyncio.wait_for(
                                         ai_service.enhance_pdf_structure(mini_version),
-                                        timeout=60.0  # 60 second timeout for AI processing
+                                        timeout=60.0,  # 60 second timeout for AI processing
                                     )
 
                                     # Validate diff response
@@ -564,21 +546,29 @@ class PDFProcessor:
 
                                 except asyncio.TimeoutError:
                                     if attempt < max_retries:
-                                        logger.warning(f"AI service timeout for page {page_num}, attempt {attempt + 1}/{max_retries + 1}")
+                                        logger.warning(
+                                            f"AI service timeout for page {page_num}, attempt {attempt + 1}/{max_retries + 1}"
+                                        )
                                         await asyncio.sleep(1)  # Brief delay before retry
                                         continue
                                     else:
-                                        logger.error(f"AI service timeout for page {page_num} after {max_retries + 1} attempts")
+                                        logger.error(
+                                            f"AI service timeout for page {page_num} after {max_retries + 1} attempts"
+                                        )
                                         diff = None
                                         break
 
                                 except Exception as e:
                                     if attempt < max_retries:
-                                        logger.warning(f"AI service error for page {page_num}, attempt {attempt + 1}/{max_retries + 1}: {e}")
+                                        logger.warning(
+                                            f"AI service error for page {page_num}, attempt {attempt + 1}/{max_retries + 1}: {e}"
+                                        )
                                         await asyncio.sleep(1)  # Brief delay before retry
                                         continue
                                     else:
-                                        logger.error(f"AI service failed for page {page_num} after {max_retries + 1} attempts: {e}")
+                                        logger.error(
+                                            f"AI service failed for page {page_num} after {max_retries + 1} attempts: {e}"
+                                        )
                                         diff = None
                                         break
 
@@ -590,7 +580,9 @@ class PDFProcessor:
                                     # TODO: Implement QDF-to-page conversion
                                     # This is a placeholder for the complex process of creating a new page
                                     # from the updated QDF JSON and adding it to the new PDF.
-                                    logger.debug(f"Applied AI diff to page {page_num} (QDF merging not yet implemented)")
+                                    logger.debug(
+                                        f"Applied AI diff to page {page_num} (QDF merging not yet implemented)"
+                                    )
 
                                     # For now, we add the original page but count it as enhanced
                                     new_pdf.pages.append(page)
@@ -612,7 +604,9 @@ class PDFProcessor:
                     # Save the enhanced PDF
                     try:
                         new_pdf.save(output_path)
-                        logger.info(f"AI structure enhancement completed: {enhanced_pages}/{total_pages} pages enhanced, {failed_pages} failed")
+                        logger.info(
+                            f"AI structure enhancement completed: {enhanced_pages}/{total_pages} pages enhanced, {failed_pages} failed"
+                        )
                     except Exception as e:
                         raise RuntimeError(f"Failed to save enhanced PDF: {e}") from e
 
@@ -635,7 +629,7 @@ class PDFProcessor:
         self,
         input_pdf: Path,
         output_pdf: Path,
-        pdf_info: PDFInfo  # noqa: ARG002
+        pdf_info: PDFInfo,  # noqa: ARG002
     ) -> None:
         """Convert PDF to PDF/A format using qpdf for final optimization."""
         logger.info("Converting to PDF/A format")
@@ -645,15 +639,13 @@ class PDFProcessor:
             "--linearize",  # Optimize for web viewing
             "--object-streams=generate",  # Compress object streams
             str(input_pdf),
-            str(output_pdf)
+            str(output_pdf),
         ]
 
         logger.debug(f"Running qpdf: {' '.join(cmd)}")
 
         proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=asyncio.subprocess.PIPE,
-            stderr=asyncio.subprocess.PIPE
+            *cmd, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
         )
 
         _stdout, stderr = await proc.communicate()
@@ -665,4 +657,3 @@ class PDFProcessor:
             raise RuntimeError(msg)
 
         logger.success("PDF/A conversion completed")
-

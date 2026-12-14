@@ -23,8 +23,6 @@ from vexy_pdf_werk.core.metadata_extractor import MetadataExtractor
 from vexy_pdf_werk.config import VPWConfig, ConversionConfig
 
 
-
-
 class BatchProcessor:
     """Handles batch processing of multiple PDF files."""
 
@@ -34,15 +32,8 @@ class BatchProcessor:
         config = VPWConfig()
         self.pdf_processor = PDFProcessor(config)
 
-
         # Processing statistics
-        self.stats = {
-            "total": 0,
-            "successful": 0,
-            "failed": 0,
-            "start_time": None,
-            "end_time": None
-        }
+        self.stats = {"total": 0, "successful": 0, "failed": 0, "start_time": None, "end_time": None}
 
     def process_single_pdf(self, pdf_path: Path) -> dict:
         """
@@ -58,7 +49,7 @@ class BatchProcessor:
             "error": None,
             "output_dir": None,
             "processing_time": 0,
-            "formats_generated": []
+            "formats_generated": [],
         }
 
         try:
@@ -92,19 +83,21 @@ class BatchProcessor:
                 for i, page in enumerate(markdown_result.pages):
                     page_file = output_dir / f"{i:03d}--{page.slug}.md"
                     frontmatter = f"---\ntitle: {page.title}\npage: {page.page_number + 1}\nslug: {page.slug}\n---\n\n"
-                    page_file.write_text(frontmatter + page.content, encoding='utf-8')
+                    page_file.write_text(frontmatter + page.content, encoding="utf-8")
 
                 result["formats_generated"].append("markdown")
                 print(f"   ✓ Markdown: {len(markdown_result.pages)} pages")
 
                 # Step 4: Create ePub
                 epub_path = output_dir / f"{pdf_path.stem}.epub"
-                epub_creator = EpubCreator(book_title=pdf_info.title or pdf_path.stem, author=pdf_info.author or "Unknown Author")
-                epub_result = asyncio.run(epub_creator.create_epub(
-                    markdown_result=markdown_result,
-                    output_path=epub_path,
-                    source_pdf_path=pdf_path
-                ))
+                epub_creator = EpubCreator(
+                    book_title=pdf_info.title or pdf_path.stem, author=pdf_info.author or "Unknown Author"
+                )
+                epub_result = asyncio.run(
+                    epub_creator.create_epub(
+                        markdown_result=markdown_result, output_path=epub_path, source_pdf_path=pdf_path
+                    )
+                )
                 epub_success = epub_result.success
 
                 if epub_success:
@@ -119,7 +112,7 @@ class BatchProcessor:
                 pdf_info=pdf_info,
                 markdown_result=markdown_result,
                 formats_generated=result["formats_generated"],
-                processing_time=processing_time
+                processing_time=processing_time,
             )
 
             metadata_path = output_dir / "metadata.yaml"
@@ -159,10 +152,7 @@ class BatchProcessor:
 
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             # Submit all tasks
-            future_to_pdf = {
-                executor.submit(self.process_single_pdf, pdf_path): pdf_path
-                for pdf_path in pdf_files
-            }
+            future_to_pdf = {executor.submit(self.process_single_pdf, pdf_path): pdf_path for pdf_path in pdf_files}
 
             # Process completed tasks
             for future in as_completed(future_to_pdf):
@@ -176,8 +166,10 @@ class BatchProcessor:
 
                 # Progress update
                 completed = self.stats["successful"] + self.stats["failed"]
-                print(f"📊 Progress: {completed}/{self.stats['total']} "
-                      f"(✅ {self.stats['successful']} ❌ {self.stats['failed']})")
+                print(
+                    f"📊 Progress: {completed}/{self.stats['total']} "
+                    f"(✅ {self.stats['successful']} ❌ {self.stats['failed']})"
+                )
 
         self.stats["end_time"] = time.time()
         return results

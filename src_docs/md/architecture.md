@@ -29,21 +29,21 @@ Each step returns a result object with a `success` flag instead of raising, so t
 
 ## Modules
 
-| Module | Main names | Role |
-|---|---|---|
-| `vexy_pdf_werk.cli` | `VexyPDFWerk`, `main` | Fire CLI: `process`, `config`, `version`. Runs the pipeline and prints progress with Rich. |
-| `vexy_pdf_werk.config` | `VPWConfig`, `ProcessingConfig`, `ConversionConfig`, `AIConfig`, `OutputConfig`, `load_config` | Pydantic settings models, TOML loading and saving, `platformdirs` paths. |
-| `vexy_pdf_werk.core.pdf_processor` | `PDFProcessor`, `PDFInfo`, `ProcessingResult` | PDF analysis with `pikepdf`; OCR with `ocrmypdf`; final rewrite with `qpdf`. |
-| `vexy_pdf_werk.core.markdown_converter` | `MarkdownGenerator`, `MarkdownConverter`, `BasicConverter`, `MarkerConverter`, `DoclingConverter`, `MarkItDownConverter`, `MarkdownResult`, `MarkdownPage` | Backend selection, text extraction, page splitting, Markdown file writing. |
-| `vexy_pdf_werk.core.epub_creator` | `EpubCreator`, `EpubCreationResult` | ePub assembly with `ebooklib`. |
-| `vexy_pdf_werk.core.metadata_extractor` | `MetadataExtractor`, `DocumentMetadata` | Builds and writes `metadata.yaml`. |
-| `vexy_pdf_werk.core.qdf_processor` | `QDFProcessor` | Converts a page to qpdf's QDF/JSON form and applies text diffs. Used only by the experimental AI structure step. |
-| `vexy_pdf_werk.integrations.ai_services` | `AIServiceFactory`, `ClaudeCLIService`, `GeminiCLIService` | Wrappers that call the `claude` and `gemini` command-line tools. Experimental. |
-| `vexy_pdf_werk.utils.validation` | `validate_pdf_file`, `validate_output_directory`, `validate_formats` | Input checks shared by the CLI and processors. |
-| `vexy_pdf_werk.utils.slug_utils` | `generate_page_slug`, `sanitize_file_slug` | File-name slugs from page text (`unicode-slugify`, `pathvalidate`). |
-| `vexy_pdf_werk.utils.file_utils` | `find_tool_path`, `ensure_directory`, `safe_copy_file`, `generate_output_filename`, `cleanup_temp_files` | Small file-system helpers. |
-| `vexy_pdf_werk.vexy_pdf_werk` | `Config`, `process_data`, `main` | Legacy placeholder API, re-exported from the package root. |
-| `vexy_pdf_werk.simple_cli`, `vexy_pdf_werk.simple_config` | `SimplePDFConverter`, `SimpleConfig` | A reduced CLI and config. They have no installed command. |
+| Module                                                    | Main names                                                                                                                                                 | Role                                                                                                             |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `vexy_pdf_werk.cli`                                       | `VexyPDFWerk`, `main`                                                                                                                                      | Fire CLI: `process`, `config`, `version`. Runs the pipeline and prints progress with Rich.                       |
+| `vexy_pdf_werk.config`                                    | `VPWConfig`, `ProcessingConfig`, `ConversionConfig`, `AIConfig`, `OutputConfig`, `load_config`                                                             | Pydantic settings models, TOML loading and saving, `platformdirs` paths.                                         |
+| `vexy_pdf_werk.core.pdf_processor`                        | `PDFProcessor`, `PDFInfo`, `ProcessingResult`                                                                                                              | PDF analysis with `pikepdf`; OCR with `ocrmypdf`; final rewrite with `qpdf`.                                     |
+| `vexy_pdf_werk.core.markdown_converter`                   | `MarkdownGenerator`, `MarkdownConverter`, `BasicConverter`, `MarkerConverter`, `DoclingConverter`, `MarkItDownConverter`, `MarkdownResult`, `MarkdownPage` | Backend selection, text extraction, page splitting, Markdown file writing.                                       |
+| `vexy_pdf_werk.core.epub_creator`                         | `EpubCreator`, `EpubCreationResult`                                                                                                                        | ePub assembly with `ebooklib`.                                                                                   |
+| `vexy_pdf_werk.core.metadata_extractor`                   | `MetadataExtractor`, `DocumentMetadata`                                                                                                                    | Builds and writes `metadata.yaml`.                                                                               |
+| `vexy_pdf_werk.core.qdf_processor`                        | `QDFProcessor`                                                                                                                                             | Converts a page to qpdf's QDF/JSON form and applies text diffs. Used only by the experimental AI structure step. |
+| `vexy_pdf_werk.integrations.ai_services`                  | `AIServiceFactory`, `ClaudeCLIService`, `GeminiCLIService`                                                                                                 | Wrappers that call the `claude` and `gemini` command-line tools. Experimental.                                   |
+| `vexy_pdf_werk.utils.validation`                          | `validate_pdf_file`, `validate_output_directory`, `validate_formats`                                                                                       | Input checks shared by the CLI and processors.                                                                   |
+| `vexy_pdf_werk.utils.slug_utils`                          | `generate_page_slug`, `sanitize_file_slug`                                                                                                                 | File-name slugs from page text (`unicode-slugify`, `pathvalidate`).                                              |
+| `vexy_pdf_werk.utils.file_utils`                          | `find_tool_path`, `ensure_directory`, `safe_copy_file`, `generate_output_filename`, `cleanup_temp_files`                                                   | Small file-system helpers.                                                                                       |
+| `vexy_pdf_werk.vexy_pdf_werk`                             | `Config`, `process_data`, `main`                                                                                                                           | Legacy placeholder API, re-exported from the package root.                                                       |
+| `vexy_pdf_werk.simple_cli`, `vexy_pdf_werk.simple_config` | `SimplePDFConverter`, `SimpleConfig`                                                                                                                       | A reduced CLI and config. They have no installed command.                                                        |
 
 ## Backend selection
 
@@ -61,12 +61,12 @@ The steps themselves run one after another, because each later step needs the re
 
 ## External tools
 
-| Tool | Found by | Used for |
-|---|---|---|
-| `ocrmypdf` | `PATH` lookup when `PDFProcessor` is created; missing tool raises `RuntimeError` | OCR and PDF/A-2 output |
-| `qpdf` | `PATH` lookup when `PDFProcessor` is created; missing tool raises `RuntimeError` | Linearisation; QDF/JSON in the AI step |
-| `tesseract`, Ghostscript | By `ocrmypdf` | OCR engine; PDF/A rendering |
-| `claude`, `gemini` | Called by name in the AI step | Experimental AI services |
+| Tool                     | Found by                                                                         | Used for                               |
+| ------------------------ | -------------------------------------------------------------------------------- | -------------------------------------- |
+| `ocrmypdf`               | `PATH` lookup when `PDFProcessor` is created; missing tool raises `RuntimeError` | OCR and PDF/A-2 output                 |
+| `qpdf`                   | `PATH` lookup when `PDFProcessor` is created; missing tool raises `RuntimeError` | Linearisation; QDF/JSON in the AI step |
+| `tesseract`, Ghostscript | By `ocrmypdf`                                                                    | OCR engine; PDF/A rendering            |
+| `claude`, `gemini`       | Called by name in the AI step                                                    | Experimental AI services               |
 
 Because `PDFProcessor` is created at the start of every `vpw process` run, `ocrmypdf` and `qpdf` must be installed even when you request no `pdfa` output.
 

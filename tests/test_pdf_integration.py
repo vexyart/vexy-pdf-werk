@@ -28,15 +28,14 @@ class TestPDFProcessingIntegration:
     @pytest.fixture
     def processor(self, config):
         """Create a PDFProcessor instance with mocked external tools."""
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
             return PDFProcessor(config)
 
     @pytest.fixture
     def sample_pdf(self):
         """Create a sample PDF file for testing."""
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_file:
-
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_file:
             # Create PDF with reportlab
             c = canvas.Canvas(temp_file.name, pagesize=letter)
             c.setTitle("Integration Test Document")
@@ -58,7 +57,7 @@ class TestPDFProcessingIntegration:
             output_path = Path(temp_dir) / "enhanced.pdf"
 
             # Mock external tool calls to simulate success
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
 
                 def mock_subprocess(*_args, **_kwargs):
                     # Create mock process that also creates the expected output file
@@ -75,9 +74,7 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is True
                 assert result.error is None
@@ -90,14 +87,14 @@ class TestPDFProcessingIntegration:
         """Test PDF enhancement with forced OCR."""
         config.processing.force_ocr = True
 
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
             processor = PDFProcessor(config)
 
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "enhanced_ocr.pdf"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
 
                 def mock_subprocess_ocr(*_args, **_kwargs):
                     mock_process = AsyncMock()
@@ -121,9 +118,7 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess_ocr
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is True
 
@@ -133,7 +128,7 @@ class TestPDFProcessingIntegration:
                 found_force_ocr = False
                 for call in mock_exec.call_args_list:
                     call_args = call[0]  # Get positional args
-                    if any('--force-ocr' in str(arg) for arg in call_args):
+                    if any("--force-ocr" in str(arg) for arg in call_args):
                         found_force_ocr = True
                         break
                 assert found_force_ocr, f"Expected --force-ocr flag in command calls: {mock_exec.call_args_list}"
@@ -144,14 +139,15 @@ class TestPDFProcessingIntegration:
         config.ai.enabled = True
         config.ai.correction_enabled = True
 
-        with patch('vexy_pdf_werk.core.pdf_processor.find_tool_path') as mock_find_tool:
+        with patch("vexy_pdf_werk.core.pdf_processor.find_tool_path") as mock_find_tool:
             mock_find_tool.return_value = "/usr/bin/mock-tool"
             processor = PDFProcessor(config)
 
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "enhanced_ai.pdf"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
+
                 def mock_subprocess_ai(*_args, **_kwargs):
                     mock_process = AsyncMock()
                     mock_process.communicate.return_value = (b"Success", b"")
@@ -171,9 +167,7 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess_ai
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is True
                 # AI enhancement is currently a placeholder, so this tests the workflow
@@ -185,15 +179,13 @@ class TestPDFProcessingIntegration:
             output_path = Path(temp_dir) / "failed.pdf"
 
             # Mock OCR tool failure
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
                 mock_process = AsyncMock()
                 mock_process.communicate.return_value = (b"", b"OCR failed with error")
                 mock_process.returncode = 1  # Failure return code
                 mock_exec.return_value = mock_process
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is False
                 assert result.error is not None
@@ -205,13 +197,14 @@ class TestPDFProcessingIntegration:
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "failed_qpdf.pdf"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
+
                 def mock_subprocess(*_args, **_kwargs):
                     # Return success for OCRmyPDF, failure for qpdf
                     command = _args[0]
                     mock_process = AsyncMock()
 
-                    if any('ocrmypdf' in str(arg) for arg in command):
+                    if any("ocrmypdf" in str(arg) for arg in command):
                         mock_process.communicate.return_value = (b"OCR Success", b"")
                         mock_process.returncode = 0
                     else:  # qpdf call
@@ -222,10 +215,8 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess
 
-                with patch('shutil.copy2'):
-                    result = await processor.create_better_pdf(
-                        sample_pdf, output_path
-                    )
+                with patch("shutil.copy2"):
+                    result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is False
                 assert result.error is not None
@@ -235,7 +226,7 @@ class TestPDFProcessingIntegration:
     async def test_create_better_pdf_invalid_input(self, processor):
         """Test PDF enhancement with invalid input file."""
         invalid_path = Path("/nonexistent/file.pdf")
-        with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as temp_output:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as temp_output:
             output_path = Path(temp_output.name)
 
             result = await processor.create_better_pdf(invalid_path, output_path)
@@ -258,7 +249,8 @@ class TestPDFProcessingIntegration:
             progress = Mock(spec=Progress)
             task_id = "test_task"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
+
                 def mock_subprocess_progress(*_args, **_kwargs):
                     mock_process = AsyncMock()
                     mock_process.communicate.return_value = (b"Success", b"")
@@ -278,9 +270,7 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess_progress
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path, progress, task_id
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path, progress, task_id)
 
                 assert result.success is True
 
@@ -293,7 +283,8 @@ class TestPDFProcessingIntegration:
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "metadata_test.pdf"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
+
                 def mock_subprocess_metadata(*_args, **_kwargs):
                     mock_process = AsyncMock()
                     mock_process.communicate.return_value = (b"Success", b"")
@@ -313,13 +304,11 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess_metadata
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is True
-                assert result.pdf_info.title == 'Integration Test Document'
-                assert result.pdf_info.author == 'Test Suite'
+                assert result.pdf_info.title == "Integration Test Document"
+                assert result.pdf_info.author == "Test Suite"
 
     @pytest.mark.asyncio
     async def test_create_better_pdf_file_cleanup(self, processor, sample_pdf):
@@ -327,7 +316,8 @@ class TestPDFProcessingIntegration:
         with tempfile.TemporaryDirectory() as temp_dir:
             output_path = Path(temp_dir) / "cleanup_test.pdf"
 
-            with patch('asyncio.create_subprocess_exec') as mock_exec:
+            with patch("asyncio.create_subprocess_exec") as mock_exec:
+
                 def mock_subprocess_cleanup(*_args, **_kwargs):
                     mock_process = AsyncMock()
                     mock_process.communicate.return_value = (b"Success", b"")
@@ -347,9 +337,7 @@ class TestPDFProcessingIntegration:
 
                 mock_exec.side_effect = mock_subprocess_cleanup
 
-                result = await processor.create_better_pdf(
-                    sample_pdf, output_path
-                )
+                result = await processor.create_better_pdf(sample_pdf, output_path)
 
                 assert result.success is True
 

@@ -2,22 +2,22 @@
 
 Vexy PDF Werk (VPW) is a Python package and a command-line tool, `vpw`, that takes one PDF file and produces up to four outputs from it:
 
-| Format key | Output | Made by |
-|---|---|---|
-| `pdfa` | `<stem>_enhanced.pdf`, an optimised copy of the PDF, OCR'd to PDF/A-2 when OCR runs | `ocrmypdf` and `qpdf` |
-| `markdown` | One Markdown file per page (or one combined file), each with YAML front matter | PyPDF, or Marker, Docling or MarkItDown when installed |
-| `epub` | `<stem>.epub`, one chapter per Markdown page | `ebooklib` |
-| `yaml` | `metadata.yaml` with file, PDF and content facts | PyYAML |
+| Format key | Output                                                                              | Made by                                                |
+| ---------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `pdfa`     | `<stem>_enhanced.pdf`, an optimised copy of the PDF, OCR'd to PDF/A-2 when OCR runs | `ocrmypdf` and `qpdf`                                  |
+| `markdown` | One Markdown file per page (or one combined file), each with YAML front matter      | PyPDF, or Marker, Docling or MarkItDown when installed |
+| `epub`     | `<stem>.epub`, one chapter per Markdown page                                        | `ebooklib`                                             |
+| `yaml`     | `metadata.yaml` with file, PDF and content facts                                    | PyYAML                                                 |
 
 ## How a run works
 
 You give `vpw process` a PDF. VPW checks that the file exists, ends in `.pdf`, is not empty, opens with `pikepdf`, and has at least one page. It then runs the steps for the formats you asked for, in this order:
 
 1. `pdfa`: OCR the file with `ocrmypdf` if needed, then rewrite it with `qpdf --linearize`.
-2. Read the PDF's page count, title, author and creation date.
-3. `markdown`: extract text page by page and write Markdown files.
-4. `epub`: build an ePub from the Markdown pages.
-5. `yaml`: write `metadata.yaml`.
+1. Read the PDF's page count, title, author and creation date.
+1. `markdown`: extract text page by page and write Markdown files.
+1. `epub`: build an ePub from the Markdown pages.
+1. `yaml`: write `metadata.yaml`.
 
 A failed step does not stop later steps. As its last line of output, the command prints `0` if at least one format was produced and `1` otherwise. See [Command line](cli.md#result-and-exit-status) for how this relates to the shell exit status.
 

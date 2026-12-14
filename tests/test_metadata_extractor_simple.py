@@ -18,10 +18,7 @@ class TestDocumentMetadata:
     def test_metadata_creation_minimal(self):
         """Test metadata creation with minimal required fields."""
         metadata = DocumentMetadata(
-            source_file="test.pdf",
-            source_size_bytes=1024,
-            processed_at="2025-01-15T10:30:00+00:00",
-            pdf_pages=5
+            source_file="test.pdf", source_size_bytes=1024, processed_at="2025-01-15T10:30:00+00:00", pdf_pages=5
         )
 
         assert metadata.source_file == "test.pdf"
@@ -50,7 +47,7 @@ class TestDocumentMetadata:
             estimated_word_count=5000,
             first_page_preview="This document covers...",
             formats_generated=["markdown", "epub", "yaml"],
-            processing_time_seconds=15.5
+            processing_time_seconds=15.5,
         )
 
         assert metadata.source_file == "document.pdf"
@@ -79,7 +76,7 @@ class TestMetadataExtractor:
             has_images=True,
             title="Sample PDF Document",
             author="Jane Smith",
-            creation_date="2024-11-15"
+            creation_date="2024-11-15",
         )
 
     @pytest.fixture
@@ -90,14 +87,14 @@ class TestMetadataExtractor:
                 page_number=0,
                 content="# Introduction\n\nThis is the introduction to our document.",
                 title="Introduction",
-                slug="introduction"
+                slug="introduction",
             ),
             MarkdownPage(
                 page_number=1,
                 content="# Chapter 1\n\nThis chapter discusses the main concepts.",
                 title="Chapter 1",
-                slug="chapter-1"
-            )
+                slug="chapter-1",
+            ),
         ]
         return MarkdownResult(success=True, pages=pages, total_pages=2)
 
@@ -114,8 +111,8 @@ class TestMetadataExtractor:
     def test_extractor_initialization(self, extractor):
         """Test MetadataExtractor initialization."""
         assert extractor is not None
-        assert hasattr(extractor, 'extract_metadata')
-        assert hasattr(extractor, 'save_metadata_yaml')
+        assert hasattr(extractor, "extract_metadata")
+        assert hasattr(extractor, "save_metadata_yaml")
 
     def test_calculate_word_count(self, extractor, sample_markdown_result):
         """Test word count calculation from markdown content."""
@@ -156,7 +153,7 @@ class TestMetadataExtractor:
             processed_at="2025-01-15T10:30:00+00:00",
             pdf_pages=5,
             estimated_word_count=100,
-            formats_generated=["markdown"]
+            formats_generated=["markdown"],
         )
 
         extractor.save_metadata_yaml(metadata, temp_yaml_path)
@@ -164,7 +161,7 @@ class TestMetadataExtractor:
         # Verify file was created and contains expected content
         assert temp_yaml_path.exists()
 
-        content = temp_yaml_path.read_text(encoding='utf-8')
+        content = temp_yaml_path.read_text(encoding="utf-8")
         assert "source_file: test.pdf" in content
         assert "source_size_bytes: 1024" in content
         assert "pdf_pages: 5" in content
@@ -177,7 +174,7 @@ class TestMetadataExtractor:
             pdf_path = Path(temp_file.name)
 
             # Mock file size since the temp file might be empty
-            with patch.object(pdf_path, 'stat') as mock_stat:
+            with patch.object(pdf_path, "stat") as mock_stat:
                 mock_stat.return_value.st_size = 1536000
 
                 metadata = extractor.extract_metadata(
@@ -185,11 +182,11 @@ class TestMetadataExtractor:
                     pdf_info=sample_pdf_info,
                     markdown_result=sample_markdown_result,
                     formats_generated=["markdown", "epub"],
-                    processing_time=8.3
+                    processing_time=8.3,
                 )
 
         # Verify basic metadata
-        assert metadata.source_file == temp_file.name.split('/')[-1]  # Just filename
+        assert metadata.source_file == temp_file.name.split("/")[-1]  # Just filename
         assert metadata.source_size_bytes == 1536000
         assert metadata.pdf_pages == 15
         assert metadata.pdf_title == "Sample PDF Document"
@@ -204,23 +201,14 @@ class TestMetadataExtractor:
             pdf_path = Path(temp_file.name)
 
             # Create minimal PDF info
-            minimal_pdf_info = PDFInfo(
-                path=pdf_path,
-                pages=1,
-                has_text=False,
-                is_scanned=True,
-                has_images=False
-            )
+            minimal_pdf_info = PDFInfo(path=pdf_path, pages=1, has_text=False, is_scanned=True, has_images=False)
 
-            with patch.object(pdf_path, 'stat') as mock_stat:
+            with patch.object(pdf_path, "stat") as mock_stat:
                 mock_stat.return_value.st_size = 1024
 
-                metadata = extractor.extract_metadata(
-                    pdf_path=pdf_path,
-                    pdf_info=minimal_pdf_info
-                )
+                metadata = extractor.extract_metadata(pdf_path=pdf_path, pdf_info=minimal_pdf_info)
 
-        assert metadata.source_file == temp_file.name.split('/')[-1]
+        assert metadata.source_file == temp_file.name.split("/")[-1]
         assert metadata.source_size_bytes == 1024
         assert metadata.pdf_pages == 1
         assert metadata.pdf_title is None
@@ -233,10 +221,7 @@ class TestMetadataExtractor:
             nested_path = Path(temp_dir) / "nested" / "metadata.yaml"
 
             metadata = DocumentMetadata(
-                source_file="test.pdf",
-                source_size_bytes=1024,
-                processed_at="2025-01-15T10:30:00+00:00",
-                pdf_pages=3
+                source_file="test.pdf", source_size_bytes=1024, processed_at="2025-01-15T10:30:00+00:00", pdf_pages=3
             )
 
             extractor.save_metadata_yaml(metadata, nested_path)
@@ -260,7 +245,7 @@ class TestMetadataExtractorEdgeCases:
                 page_number=0,
                 content="# Header with-hyphens and_underscores\n\n**Bold** *italic* text.",
                 title="Special Characters",
-                slug="special"
+                slug="special",
             )
         ]
         result = MarkdownResult(success=True, pages=pages, total_pages=1)
@@ -273,14 +258,7 @@ class TestMetadataExtractorEdgeCases:
     def test_get_first_page_preview_long_content(self, extractor):
         """Test first page preview with long content."""
         long_content = "This is a very long piece of content. " * 10  # 380+ characters
-        pages = [
-            MarkdownPage(
-                page_number=0,
-                content=long_content,
-                title="Long Content",
-                slug="long"
-            )
-        ]
+        pages = [MarkdownPage(page_number=0, content=long_content, title="Long Content", slug="long")]
         result = MarkdownResult(success=True, pages=pages, total_pages=1)
 
         preview = extractor._get_first_page_preview(result)
@@ -290,34 +268,27 @@ class TestMetadataExtractorEdgeCases:
 
     def test_extract_and_save_integration(self, extractor):
         """Test complete extract and save workflow."""
-        with tempfile.NamedTemporaryFile(suffix=".pdf") as temp_pdf, \
-             tempfile.NamedTemporaryFile(suffix=".yaml", delete=False) as temp_yaml:
-
+        with (
+            tempfile.NamedTemporaryFile(suffix=".pdf") as temp_pdf,
+            tempfile.NamedTemporaryFile(suffix=".yaml", delete=False) as temp_yaml,
+        ):
             pdf_path = Path(temp_pdf.name)
             yaml_path = Path(temp_yaml.name)
 
             # Create test data
             pdf_info = PDFInfo(
-                path=pdf_path,
-                pages=5,
-                has_text=True,
-                is_scanned=False,
-                has_images=False,
-                title="Integration Test"
+                path=pdf_path, pages=5, has_text=True, is_scanned=False, has_images=False, title="Integration Test"
             )
 
             pages = [
                 MarkdownPage(
-                    page_number=0,
-                    content="# Test\n\nTest content for integration.",
-                    title="Test",
-                    slug="test"
+                    page_number=0, content="# Test\n\nTest content for integration.", title="Test", slug="test"
                 )
             ]
             markdown_result = MarkdownResult(success=True, pages=pages, total_pages=1)
 
             try:
-                with patch.object(pdf_path, 'stat') as mock_stat:
+                with patch.object(pdf_path, "stat") as mock_stat:
                     mock_stat.return_value.st_size = 2048
 
                     # Extract metadata
@@ -326,7 +297,7 @@ class TestMetadataExtractorEdgeCases:
                         pdf_info=pdf_info,
                         markdown_result=markdown_result,
                         formats_generated=["markdown", "yaml"],
-                        processing_time=5.2
+                        processing_time=5.2,
                     )
 
                     # Save to YAML
@@ -334,7 +305,7 @@ class TestMetadataExtractorEdgeCases:
 
                 # Verify file was created and has content
                 assert yaml_path.exists()
-                content = yaml_path.read_text(encoding='utf-8')
+                content = yaml_path.read_text(encoding="utf-8")
                 assert "pdf_title: Integration Test" in content
                 assert "processing_time_seconds: 5.2" in content
                 assert "- markdown" in content

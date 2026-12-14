@@ -29,22 +29,14 @@ def demonstrate_basic_config():
     config = Config(
         name="basic_demo",
         value={
-            "processing": {
-                "ocr_language": "eng",
-                "pdf_quality": "high",
-                "force_ocr": False
-            },
-            "conversion": {
-                "markdown_backend": "basic",
-                "paginate_markdown": True,
-                "include_images": True
-            },
+            "processing": {"ocr_language": "eng", "pdf_quality": "high", "force_ocr": False},
+            "conversion": {"markdown_backend": "basic", "paginate_markdown": True, "include_images": True},
             "output": {
                 "formats": ["markdown", "epub", "yaml"],
                 "preserve_original": True,
-                "output_directory": "./output"
-            }
-        }
+                "output_directory": "./output",
+            },
+        },
     )
 
     print(f"Configuration name: {config.name}")
@@ -68,34 +60,34 @@ def demonstrate_advanced_config():
                 "ocr_language": "eng+fra",  # Multi-language OCR
                 "pdf_quality": "maximum",
                 "force_ocr": True,
-                "timeout_seconds": 300
+                "timeout_seconds": 300,
             },
             "conversion": {
                 "markdown_backend": "auto",  # Auto-select best converter
                 "paginate_markdown": True,
                 "include_images": True,
                 "image_format": "png",
-                "max_image_size": "1920x1080"
+                "max_image_size": "1920x1080",
             },
             "ai": {
                 "enabled": False,  # Would require API keys
                 "provider": "claude",
                 "correction_enabled": True,
-                "structure_enhancement": True
+                "structure_enhancement": True,
             },
             "output": {
                 "formats": ["markdown", "epub", "yaml"],
                 "preserve_original": True,
                 "output_directory": "./output/advanced",
-                "compression": "auto"
+                "compression": "auto",
             },
             "performance": {
                 "parallel_processing": True,
                 "max_workers": 2,
                 "memory_limit_mb": 1024,
-                "temp_dir": "/tmp/vexy_pdf_werk"
-            }
-        }
+                "temp_dir": "/tmp/vexy_pdf_werk",
+            },
+        },
     )
 
     print(f"Configuration name: {config.name}")
@@ -153,8 +145,8 @@ def process_with_custom_converter():
 *Source: {pdf_file.name}*
 """
 
-                page_file = output_dir / f"page_{i+1:02d}_{page.slug}.md"
-                page_file.write_text(content, encoding='utf-8')
+                page_file = output_dir / f"page_{i + 1:02d}_{page.slug}.md"
+                page_file.write_text(content, encoding="utf-8")
                 print(f"   ✓ Saved: {page_file.name}")
 
         else:
@@ -182,6 +174,7 @@ def process_with_custom_pdf_enhancement():
     try:
         # Create custom configuration for high-quality PDF enhancement
         from vexy_pdf_werk.config import VPWConfig
+
         config = VPWConfig()
 
         # Customize OCR settings
@@ -224,34 +217,24 @@ def demonstrate_quality_settings():
 
     # High quality, slower processing
     high_quality_config = {
-        "processing": {
-            "pdf_quality": "maximum",
-            "force_ocr": True,
-            "ocr_dpi": 300,
-            "preprocessing": True
-        },
+        "processing": {"pdf_quality": "maximum", "force_ocr": True, "ocr_dpi": 300, "preprocessing": True},
         "conversion": {
             "text_extraction_method": "detailed",
             "preserve_formatting": True,
             "detect_columns": True,
-            "extract_tables": True
-        }
+            "extract_tables": True,
+        },
     }
 
     # Fast processing, lower quality
     fast_config = {
-        "processing": {
-            "pdf_quality": "medium",
-            "force_ocr": False,
-            "ocr_dpi": 150,
-            "preprocessing": False
-        },
+        "processing": {"pdf_quality": "medium", "force_ocr": False, "ocr_dpi": 150, "preprocessing": False},
         "conversion": {
             "text_extraction_method": "basic",
             "preserve_formatting": False,
             "detect_columns": False,
-            "extract_tables": False
-        }
+            "extract_tables": False,
+        },
     }
 
     print("High Quality Configuration:")
@@ -279,19 +262,15 @@ def demonstrate_error_handling():
             "retry_delay": 1.0,
             "fallback_to_basic": True,
             "log_level": "DEBUG",
-            "save_error_logs": True
+            "save_error_logs": True,
         },
         "validation": {
             "check_file_permissions": True,
             "validate_pdf_integrity": True,
             "check_disk_space": True,
-            "minimum_free_space_mb": 100
+            "minimum_free_space_mb": 100,
         },
-        "recovery": {
-            "partial_success_handling": "save",
-            "temp_file_cleanup": True,
-            "backup_original": False
-        }
+        "recovery": {"partial_success_handling": "save", "temp_file_cleanup": True, "backup_original": False},
     }
 
     print("Error Handling Settings:")

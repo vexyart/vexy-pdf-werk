@@ -27,13 +27,13 @@ Converts one PDF file into the requested formats.
 vpw process PDF_PATH [--output_dir DIR] [--formats LIST] [--verbose] [--config_file FILE]
 ```
 
-| Argument | Short | Default | Meaning |
-|---|---|---|---|
-| `PDF_PATH` | | (required) | Path to the input PDF file. |
-| `--output_dir` | `-o` | `./output/<stem>` | Folder for all outputs. Created if missing. |
-| `--formats` | `-f` | `pdfa,markdown,epub,yaml` | Comma-separated list of formats to produce. |
-| `--verbose` | `-v` | off | Print a Python traceback when the run fails. Debug logging is on in every run. |
-| `--config_file` | `-c` | the user config file | Path to a `config.toml` to use instead of the default one. |
+| Argument        | Short | Default                   | Meaning                                                                        |
+| --------------- | ----- | ------------------------- | ------------------------------------------------------------------------------ |
+| `PDF_PATH`      |       | (required)                | Path to the input PDF file.                                                    |
+| `--output_dir`  | `-o`  | `./output/<stem>`         | Folder for all outputs. Created if missing.                                    |
+| `--formats`     | `-f`  | `pdfa,markdown,epub,yaml` | Comma-separated list of formats to produce.                                    |
+| `--verbose`     | `-v`  | off                       | Print a Python traceback when the run fails. Debug logging is on in every run. |
+| `--config_file` | `-c`  | the user config file      | Path to a `config.toml` to use instead of the default one.                     |
 
 ### Formats
 
@@ -67,13 +67,13 @@ Before the pipeline starts, `vpw process` rejects the input with `Error: ...` an
 
 `vpw process` returns a result code, and Fire prints it as the last line of output:
 
-| Printed result | Meaning |
-|---|---|
-| `0` | At least one requested format was produced. |
-| `1` | Invalid input, invalid format list, missing `ocrmypdf` or `qpdf`, or no format was produced. |
+| Printed result | Meaning                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `0`            | At least one requested format was produced.                                                  |
+| `1`            | Invalid input, invalid format list, missing `ocrmypdf` or `qpdf`, or no format was produced. |
 
 !!! warning "The shell exit status does not follow the result"
-    In the current version, the process exits with status `0` even when the printed result is `1`. The exit status is non-zero only when an unexpected error reaches the top level (status `1`, for example an invalid `config.toml`) or when Fire rejects the command line (status `2`). In scripts, check the last output line or the files in the output folder instead of `$?`.
+In the current version, the process exits with status `0` even when the printed result is `1`. The exit status is non-zero only when an unexpected error reaches the top level (status `1`, for example an invalid `config.toml`) or when Fire rejects the command line (status `2`). In scripts, check the last output line or the files in the output folder instead of `$?`.
 
 A step that fails prints `✗` and a reason, and the remaining steps still run. For example, if the `pdfa` step fails, VPW prints `Continuing with original PDF for other formats...` and goes on to Markdown.
 
@@ -115,10 +115,10 @@ Creates or shows the user configuration file.
 vpw config [--init] [--show]
 ```
 
-| Flag | Short | Meaning |
-|---|---|---|
-| `--init` | `-i` | Write a `config.toml` with all default values, unless the file already exists. |
-| `--show` | `-s` | Print the path of the config file and the main settings VPW will use. |
+| Flag     | Short | Meaning                                                                        |
+| -------- | ----- | ------------------------------------------------------------------------------ |
+| `--init` | `-i`  | Write a `config.toml` with all default values, unless the file already exists. |
+| `--show` | `-s`  | Print the path of the config file and the main settings VPW will use.          |
 
 With neither flag, `vpw config` prints `Use --show to display config or --init to create default config`.
 
